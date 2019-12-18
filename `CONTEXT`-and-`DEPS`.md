@@ -1,3 +1,23 @@
+- Some targets in the top-level `Makefile` relate to management of the
+  the working repository:
+
+  - `repo-merge`
+    merges changes in the template repository into working repository;
+    doing so is important, in so far as a "stale" working repository
+    may be rejected when used via
+    [`sca3s.scarv.org`](https://sca3s.scarv.org).
+
+  - `repo-hook`
+    performs (post-clone) installation of a pre-commit
+    [hook](https://git-scm.com/docs/githooks)
+    (i.e., `${REPO_HOME}/.git/hooks/pre-commit`) which updates
+    `${REPO_HOME}/README.md`
+    to ensure any status icons (or [shields](https://shields.io)) are
+    displayed for the correct branch in the working repository; doing
+    so is important, for example, to accurately reflect the working
+    repository status when used via
+    [`sca3s.scarv.org`](https://sca3s.scarv.org).
+
 - The
   `CONTEXT`
   environment variable specifies the
