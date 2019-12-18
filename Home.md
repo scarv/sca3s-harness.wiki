@@ -7,7 +7,8 @@
   `CONTEXT` 
   and 
   `DEPS` 
-  environment variables,
+  environment variables.
+
 - Details of the target implementation, 
   including the 
   `KERNEL` 
