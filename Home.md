@@ -24,7 +24,8 @@
      i.e., the platform said functionality is executed on,
      and
   3. a [driver](Driver),
-     which provides a UART-based 
+     which provides a 
+     [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)-based 
      [CLI](https://en.wikipedia.org/wiki/Command-line_interface)
      interface to the kernel when executed on the board.
 
