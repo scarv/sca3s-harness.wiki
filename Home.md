@@ -1,4 +1,4 @@
-# [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness) [wiki](https://en.wikipedia.org/wiki/Wiki)
+# [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness) wiki
 
 ## Developing a target implementation 
 
