@@ -21,7 +21,7 @@
   1. a [kernel](Kernel),
      i.e., the functionality of interest,
   2. a [board](Board),
-     i.e., the platform said functionality is executed on,
+     i.e., infrastructure related to the platform said functionality is executed on,
      and
   3. a [driver](Driver),
      which provides a 
@@ -29,7 +29,7 @@
      [CLI](https://en.wikipedia.org/wiki/Command-line_interface)
      interface to the kernel when executed on the board.
 
-  Note that one only need develop the first component: the latter two
-  components are provided by the harness.
+  Note that one only need *develop* the first component: the latter 
+  two components are *provided* by the harness.
 
 ## Using      a target implementation 
