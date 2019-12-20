@@ -24,10 +24,10 @@
      i.e., infrastructure related to the platform said functionality is executed on,
      and
   3. a [driver](Driver),
-     which provides a 
+     which uses the board infrastructure to provide a 
      [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)-based 
      [CLI](https://en.wikipedia.org/wiki/Command-line_interface)
-     interface to the kernel when executed on the board.
+     interface between kernel and user.
 
   Note that one only need *develop* the first component: the latter 
   two components are *provided* by the harness.
