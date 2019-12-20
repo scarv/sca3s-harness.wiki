@@ -18,12 +18,12 @@
   A given target implementation the combination of three components,
   namely
 
-  1. a [kernel](Kernel),
+  1. a [kernel](TargetImpKernel),
      i.e., the functionality of interest,
-  2. a [board](Board),
+  2. a  [board](TargetImpBoard),
      i.e., infrastructure related to the platform said functionality is executed on,
      and
-  3. a [driver](Driver),
+  3. a [driver](TargetImpDriver),
      which uses the board infrastructure to provide a 
      [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)-based 
      [CLI](https://en.wikipedia.org/wiki/Command-line_interface)
