@@ -1,1 +1,143 @@
-.
+<!--- -------------------------------------------------------------------- --->
+
+- The model of communication between a user and the target implementation
+  is illustrated by the following:
+
+  ```
+  +----------------------+               +----------------------+
+  |         user         |               |        target        |
+  +----------------------+               +----------------------+
+  |                      | ---- req  --> |                      |
+  |                      |               | driver <----> kernel |
+  |                      | <--- ack ---- |                      |
+  +----------------------+               +----------------------+
+  ```
+
+  That is, interaction proceeds synchronously driven by a command:
+
+  - the user   transmits a  req(uest)         string to the target,
+  - the target performs some computation,  
+  - the target transmits an ack(nowledgement) string to the   user.
+
+  Where the target implementation is executed on a physical board this
+  communication would be carried out over, e.g., a
+  [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter).
+
+- Although less efficient, the protocol used is intentionally text-based 
+  (vs. binary-based) and hence human-readable *and* human-writable.  Any 
+  binary data is communicated using a string composed of
+
+  - the sequence length `n`
+  - a colon separator, and
+  - the sequence        `x`
+
+  noting that `n` and each element of `x` is represented as a 2-character
+  hexadecimal byte; elements in `x` are presented in little-endian order.
+  For example,
+  `04:01234567`
+  denotes an sequence of bytes where
+  `n` equals `0x04`
+  and
+  `x` equals `{ 0x01, 0x23, 0x45, 0x67 }`
+  and so
+  `x[ 0 ]` equals `0x01`,
+  `x[ 1 ]` equals `0x23`,
+  `x[ 2 ]` equals `0x45`,
+  and
+  `x[ 3 ]` equals `0x67`.
+
+- The kernel state is reflected by a set of named registers:
+
+  - There are a set of kernel-specific registers: 
+    for example, the `block` (i.e., block cipher) kernel supports registers
+    `r` (randomness),
+    `k` (cipher key),
+    `m`  (plaintext),
+    and
+    `c` (ciphertext).
+
+  - There are a set of kernel-agnostic registers:
+    for example, all kernels support a
+    [Time Stamp Counter (TSC)](https://en.wikipedia.org/wiki/Time_Stamp_Counter)
+    register `tsc`. 
+
+- The driver supports the following command set:
+
+  - Query the size (measured in bytes) of a register.
+    - `req` syntax: `?data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+
+  - Read  content from a register.
+    - `req` syntax: `<data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+
+  - Write content into a register.
+    - `req` syntax: `>data ${REGISTER} ${VALUE}`
+    - `ack` syntax: `-` on failure, or `+` on success
+
+  - Query the kernel identifier.
+    - `req` syntax: `?kernel_id`
+    - `ack` syntax: `-` on failure, or `+${ID}`    on success
+
+  - Query the kernel       data:
+    - `req` syntax: `?kernel_data [<|>]`
+    - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
+
+  - Execute the kernel prologue.
+    - `req` syntax: `!kernel_prologue`
+    - `ack` syntax: `-` on failure, or `+` on success
+  
+  - Execute the kernel.
+    - `req` syntax: `!kernel`
+    - `ack` syntax: `-` on failure, or `+` on success
+  
+  - Execute the kernel epilogue.
+    - `req` syntax: `!kernel_epilogue`
+    - `ack` syntax: `-` on failure, or `+` on success
+  
+  - Execute a NOP.
+    - `req` syntax: `!nop`
+    - `ack` syntax: `-` on failure, or `+` on success
+
+- Putting all of the above together, consider a target implementation which
+  supports the 128-bit variant of
+  [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+  using the `block` kernel in `enc` (i.e., encryption) mode.
+
+  1. Query the kernel:
+
+     ```
+     ?kernel_id
+     +0.1.0:block:aes/enc
+     ?kernel_data <
+     +r,k,m
+     ?kernel_data >
+     +c
+     ?data r
+     +04:00000000
+     ?data k
+     +04:10000000
+     ?data m
+     +04:10000000
+     ?data c
+     +04:10000000
+     ```
+
+  2. Use   the kernel:
+
+     ```
+     >data k 10:000102030405060708090A0B0C0D0E0F
+     +
+     >data m 10:000102030405060708090A0B0C0D0E0F
+     +
+     !kernel_prologue
+     +
+     !kernel
+     +
+     !kernel_epilogue
+     +
+     <data c
+     +10:0A940BB5416EF045F1C39458C653EA5A
+     ```
+
+<!--- -------------------------------------------------------------------- --->

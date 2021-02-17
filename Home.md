@@ -1,5 +1,7 @@
 # [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness) wiki
 
+<!--- -------------------------------------------------------------------- --->
+
 ## Developing a target implementation 
 
 - Details of the [build system](BuildSystem),
@@ -32,4 +34,8 @@
   Note that one only need *develop* the first component: the latter 
   two components are *provided* by the harness.
 
+<!--- -------------------------------------------------------------------- --->
+
 ## Using      a target implementation 
+
+<!--- -------------------------------------------------------------------- --->

@@ -1,3 +1,5 @@
+<!--- -------------------------------------------------------------------- --->
+
 - The
   `BOARD`
   environment variable specifies the
@@ -27,3 +29,5 @@
      which specifies configuration, to the build system, about the target implementation,
   4. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_deps`
      which specifies configuration, to the build system, about the target implementation dependencies.
+
+<!--- -------------------------------------------------------------------- --->
