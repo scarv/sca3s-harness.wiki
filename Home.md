@@ -14,7 +14,7 @@ explanation of which depends on the following definitions:
   is termed the
   harness repository.
 
-- `${USER}/sca3s-harness,
+- `${USER}/sca3s-harness`,
   which is a fork of
   [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness),
   is termed the
