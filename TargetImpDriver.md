@@ -95,10 +95,11 @@
     - `req` syntax: `!nop`
     - `ack` syntax: `-` on failure, or `+` on success
 
-- Putting all of the above together, consider a target implementation which
-  supports the 128-bit variant of
-  [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
-  using the `block` kernel in `enc` (i.e., encryption) mode.
+- Putting all of the above together, consider use of
+  [`scarv/sca3s-demo`](https://github.com/scarv/sca3s-demo),
+  an example target implementation which supports
+  [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+  using the `block` kernel in `enc` (i.e., encryption) mode:
 
   1. Query the kernel:
 
