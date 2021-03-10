@@ -4,7 +4,9 @@
 
 SCA3S involves various components, which can be visualised as follows
 
-<img align='center' src='image/infrastructure.png'> 
+ <p>
+ <img align='center' src='image/infrastructure.png'> 
+</p>
 
 with the numbered annotation referring to the recommended
 [workflow](Workflow)
