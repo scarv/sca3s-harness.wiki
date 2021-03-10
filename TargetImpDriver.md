@@ -19,10 +19,6 @@
   - the target performs some computation,  
   - the target transmits an ack(nowledgement) string to the   user.
 
-  Where the target implementation is executed on a physical board this
-  communication would be carried out over, e.g., a
-  [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter).
-
 - Although less efficient, the protocol used is intentionally text-based 
   (vs. binary-based) and hence human-readable *and* human-writable.  Any 
   binary data is communicated using a string composed of
