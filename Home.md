@@ -2,19 +2,19 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-SCA3S involves various components, which can be visualised as follows:
+SCA3S involves various components, which can be visualised as follows
 
+<img align='center' src='image/infrastructure.png'> 
 
-
-Use of SCA3S follows a recommended
-[workflow](Workflow),
-explanation of which depends on the following definitions:
+with the numbered annotation referring to the recommended
+[workflow](Workflow)
+for marking use of it:
 
 - [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness)
   is termed the
-  harness repository.
-
-- `${USER}/sca3s-harness`,
+  harness repository,
+  whereas
+  `${USER}/sca3s-harness`,
   which is a fork of
   [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness),
   is termed the

@@ -82,15 +82,6 @@
 
   to complete the target implementation itself.
 
-- Execute
-
-  ```sh
-  git commit --all --message="updated target implementation"
-  git push
-  ```    
-
-  to commit and push any changes.
-
 <!--- -------------------------------------------------------------------- --->
 
 # Step 4: build   target implementation
@@ -139,7 +130,20 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-# Step 5: use     target implementation
+# Step 5: commit  target implementation
+
+- Execute
+
+  ```sh
+  git commit --all --message="updated target implementation"
+  git push
+  ```    
+
+  to commit and push any changes.
+
+<!--- -------------------------------------------------------------------- --->
+
+# Step 6: use     target implementation
 
 ## Local
 
