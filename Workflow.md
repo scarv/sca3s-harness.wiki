@@ -4,7 +4,8 @@
 
 - *Either*
 
-  - the GitHub CLI, 
+  - the 
+    [GitHub CLI](https://github.com/cli/cli), 
     e.g.,
   
     ```sh
@@ -13,11 +14,13 @@
   
     *or*
   
-  - the GitHub  UI:
+  - the 
+    [GitHub  UI](https://github.com),
+    e.g., by
   
-    - [fork](https://help.github.com/en/articles/fork-a-repo) it,
+    - [forking](https://help.github.com/en/articles/fork-a-repo) it,
       or
-    - use it as a [template](https://help.github.com/en/articles/creating-a-repository-from-a-template).
+    - using it as a [template](https://help.github.com/en/articles/creating-a-repository-from-a-template).
   
 <!--- -------------------------------------------------------------------- --->
 
@@ -25,8 +28,10 @@
 
 - *Either* use
 
-  - the GitHub CLI,
-  
+  - the 
+    [GitHub CLI](https://github.com/cli/cli), 
+    e.g.,
+
     ```sh
     gh repo clone sca3s-harness ./sca3s-harness
     ```
@@ -35,7 +40,9 @@
     repository at the same time as creating the fork,
     *or*
   
-  - git itself:
+  - [git](https://git-scm.com)
+    itself, 
+    e.g.,
   
     ```sh
     git clone ssh://git@github.com/${USER}/sca3s-harness.git ./sca3s-harness
@@ -73,7 +80,14 @@
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h
   ```
 
-  to specify parameters for the target implementation.
+  to specify parameters for the target implementation,
+  noting that
+
+  ```sh
+  ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h_harness
+  ```
+
+  is part of the provided harness and should remain unchanged.
 
 - Edit
 
@@ -81,7 +95,14 @@
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c
   ```
 
-  to complete the target implementation itself.
+  to complete the target implementation itself,
+  noting that
+
+  ```sh
+  ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c_harness
+  ```
+
+  is part of the provided harness and should remain unchanged.
 
 <!--- -------------------------------------------------------------------- --->
 
@@ -160,12 +181,93 @@
 
 ## Local
 
-## Remote, via web-based UI
+## Remote
 
-## Remote, via           CI
+- Install
 
-[Continuous Integration (CI)](https://en.wikipedia.org/wiki/Continuous_integration)
+  `Settings\Applications\Installed GitHub Apps`
 
-## Remote, via contest
+    manual,    web-based
+
+## Remote: automatic, commit-based
+
+- automatic use is driven by a commit into the user repository
+
+- Because there is no opportunity for manual control, the file
+
+  ```sh
+  ${REPO_HOME}/sca3s.json
+  ```
+
+  is used to capture configuration, e.g., environment variables, which
+  would otherwise be set manually.  For example, the default content
+
+  ```
+  { "BOARD" : "giles", "KERNEL" : "block", "CONF" : "" }
+  ```
+
+  means that automated use will match a case where the 
+  `BOARD`
+  and
+  `KERNEL`
+  environment variables are manually set as above.
+
+### CI
+
+- [Continuous Integration (CI)](https://en.wikipedia.org/wiki/Continuous_integration)
+
+- Edit
+
+  ```sh
+  ${REPO_HOME}/sca3s.json
+  ```
+
+  to specify the configuration.
+
+- Execute
+
+  ```sh
+  git checkout -b sca3s-ci
+  ```
+
+  to create a new branch.
+
+- Execute
+
+  ```sh
+  git commit --all --message="updated target implementation => CI"
+  git push
+  ```    
+
+  to commit and push all changes, and thereby trigger use.
+
+### Contest
+
+- check what the contest identifier is `${CONTEST}`
+
+- Edit
+
+  ```sh
+  ${REPO_HOME}/sca3s.json
+  ```
+
+  to specify the configuration.
+
+- Execute
+
+  ```sh
+  git checkout -b sca3s-${CONTEST}
+  ```
+
+  to create a new branch.
+
+- Execute
+
+  ```sh
+  git commit --all --message="updated target implementation => contest"
+  git push
+  ```    
+
+  to commit and push all changes, and thereby trigger use.
 
 <!--- -------------------------------------------------------------------- --->
