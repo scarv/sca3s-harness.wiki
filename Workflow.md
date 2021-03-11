@@ -1,6 +1,21 @@
 <!--- -------------------------------------------------------------------- --->
 
-# Step 1: create user repository
+# Step 1: enroll
+
+- Navigate to the 
+  [SCA3S web-based interface](https://sca3s.scarv.org).
+
+- Assuming this is the first 
+
+  SCA3S by SCARV would like permission to:
+
+
+- Install
+  `Settings\Applications\Installed GitHub Apps`
+
+<!--- -------------------------------------------------------------------- --->
+
+# Step 2: create user repository
 
 - *Either*
 
@@ -24,7 +39,7 @@
   
 <!--- -------------------------------------------------------------------- --->
 
-# Step 2: clone  user repository
+# Step 3: clone  user repository
 
 - *Either* use
 
@@ -62,7 +77,7 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-# Step 3: develop target implementation
+# Step 4: develop target implementation
 
 - Decide on the 
   [kernel](TargetImpKernel)
@@ -106,7 +121,7 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-# Step 4: build   target implementation
+# Step 5: build   target implementation
 
 - Decide on the 
   [board](TargetImpBoard)
@@ -154,7 +169,7 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-# Step 5: commit  target implementation
+# Step 6: commit  target implementation
 
 - Execute
 
@@ -177,21 +192,24 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-# Step 6: use     target implementation
+# Step 7: use     target implementation
 
 ## Local
 
-## Remote
+## Remote:    manual,    web-based interface
 
-- Install
+## Remote: automatic, commit-based interface
 
-  `Settings\Applications\Installed GitHub Apps`
+- Automatic use is driven by a commit into the user repository, rather
+  than manual interaction via the web-based interface.  
 
-    manual,    web-based
+  1. Submission of the target implementation to a
+     [CI](https://en.wikipedia.org/wiki/Continuous_integration)-like
+     process
 
-## Remote: automatic, commit-based
-
-- automatic use is driven by a commit into the user repository
+  2. Submission of the target implementation to a
+     [CTF](https://en.wikipedia.org/wiki/Capture_the_flag)-like
+     contest.
 
 - Because there is no opportunity for manual control, the file
 
@@ -212,62 +230,33 @@
   `KERNEL`
   environment variables are manually set as above.
 
-### CI
+- In essence, the workflow is similar to the above, but, within step 6,
+  the commit is to a specific branch.  For example:
 
-- [Continuous Integration (CI)](https://en.wikipedia.org/wiki/Continuous_integration)
-
-- Edit
-
-  ```sh
-  ${REPO_HOME}/sca3s.json
-  ```
-
-  to specify the configuration.
-
-- Execute
-
-  ```sh
-  git checkout -b sca3s-ci
-  ```
-
-  to create a new branch.
-
-- Execute
-
-  ```sh
-  git commit --all --message="updated target implementation => CI"
-  git push
-  ```    
-
-  to commit and push all changes, and thereby trigger use.
-
-### Contest
-
-- check what the contest identifier is `${CONTEST}`
-
-- Edit
-
-  ```sh
-  ${REPO_HOME}/sca3s.json
-  ```
-
-  to specify the configuration.
-
-- Execute
-
-  ```sh
-  git checkout -b sca3s-${CONTEST}
-  ```
-
-  to create a new branch.
-
-- Execute
-
-  ```sh
-  git commit --all --message="updated target implementation => contest"
-  git push
-  ```    
-
-  to commit and push all changes, and thereby trigger use.
+  - Edit
+  
+    ```sh
+    ${REPO_HOME}/sca3s.json
+    ```
+  
+    to specify the configuration.
+  
+  - Execute
+  
+    ```sh
+    git checkout -b ${BRANCH}
+    ```
+  
+    to create a new branch.
+  
+  - Execute
+  
+    ```sh
+    git commit --all --message="updated target implementation"
+    git push
+    ```    
+  
+    to commit and push all changes, 
+    and thereby trigger use.
 
 <!--- -------------------------------------------------------------------- --->
