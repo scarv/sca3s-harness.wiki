@@ -31,7 +31,7 @@
 
 - Each architecture-specific Docker image is built using
   the content housed in
-  [`${REPO_HOME}/src/docker`](./src/docker).
+  `${REPO_HOME}/src/docker`
   However,
   *there is no need to do this manually*:
   a pre-built image can (and will) be pulled from

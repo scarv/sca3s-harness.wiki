@@ -200,18 +200,34 @@
 
 ## Remote: automatic, commit-based interface
 
-- Automatic use is driven by a commit into the user repository, rather
-  than manual interaction via the web-based interface.  
+- Automatic use is triggered by a commit into a specific branch in the 
+  user repository.  There are two use-cases to consider, which involve 
+  the same mechanism and workflow, from a user perspective, but yield
+  different outcomes:
 
   1. Submission of the target implementation to a
      [CI](https://en.wikipedia.org/wiki/Continuous_integration)-like
-     process
+     process.
+     This use-case means setting the branch identifier to 
+
+     ```sh
+     export BRANCH="sca3s-ci"
+     ```
+
+     Note that CI is only possible for some kernels in some modes.
 
   2. Submission of the target implementation to a
      [CTF](https://en.wikipedia.org/wiki/Capture_the_flag)-like
      contest.
+     This use-case means setting the branch identifier to 
 
-- Because there is no opportunity for manual control, the file
+     ```sh
+     export BRANCH="sca3s-${CONTEST}"
+     ```
+
+     where `${CONTEST}` denotes the contest name.
+
+- Because there is no interaction with the user, the file
 
   ```sh
   ${REPO_HOME}/sca3s.json
@@ -220,7 +236,7 @@
   is used to capture configuration, e.g., environment variables, which
   would otherwise be set manually.  For example, the default content
 
-  ```
+  ```json
   { "BOARD" : "giles", "KERNEL" : "block", "CONF" : "" }
   ```
 
@@ -229,9 +245,11 @@
   and
   `KERNEL`
   environment variables are manually set as above.
+  Note that a contest-based branch, may cause such configuration to be
+  overridden; the contest itself may relate to a specific board and/or 
+  kernel, for example, and therefore override those fields.
 
-- In essence, the workflow is similar to the above, but, within step 6,
-  the commit is to a specific branch.  For example:
+- For example:
 
   - Edit
   
