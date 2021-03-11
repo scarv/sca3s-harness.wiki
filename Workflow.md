@@ -132,6 +132,11 @@
 
 # Step 5: commit  target implementation
 
+    doing so is important, in so far as a "stale" working repository
+    may be rejected when used via
+    [`sca3s.scarv.org`](https://sca3s.scarv.org).
+
+
 - Execute
 
   ```sh
@@ -150,6 +155,8 @@
 ## Remote, via web-based UI
 
 ## Remote, via           CI
+
+[Continuous Integration (CI)](https://en.wikipedia.org/wiki/Continuous_integration)
 
 ## Remote, via contest
 

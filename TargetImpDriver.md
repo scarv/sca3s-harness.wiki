@@ -96,7 +96,7 @@
     - `ack` syntax: `-` on failure, or `+` on success
 
 - Putting all of the above together, consider use of
-  [`scarv/sca3s-demo`](https://github.com/scarv/sca3s-demo),
+  [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
   an example target implementation which supports
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
   using the `block` kernel in `enc` (i.e., encryption) mode:

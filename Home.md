@@ -51,7 +51,7 @@ for marking use of it:
   Note that one only need *develop* the first component: the latter 
   two components are *provided* as part of the harness repository.
 
-- [`scarv/sca3s-demo`](https://github.com/scarv/sca3s-demo)
+- [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
   captures 
   an example target implementation which supports
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)

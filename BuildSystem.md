@@ -1,23 +1,15 @@
-- Some targets in the top-level `Makefile` relate to management of the
-  the working repository:
+- The top-level `Makefile` can be used to drive common tasks, e.g.,
 
-  - `repo-merge`
-    merges changes in the template repository into working repository;
-    doing so is important, in so far as a "stale" working repository
-    may be rejected when used via
-    [`sca3s.scarv.org`](https://sca3s.scarv.org).
-
-  - `repo-hook`
-    performs (post-clone) installation of a pre-commit
-    [hook](https://git-scm.com/docs/githooks)
-    (i.e., `${REPO_HOME}/.git/hooks/pre-commit`) which updates
-    `${REPO_HOME}/README.md`
-    to ensure any status icons (or [shields](https://shields.io)) are
-    displayed for the correct branch in the working repository; doing
-    so is important, for example, to accurately reflect the working
-    repository status when used via
-    [`sca3s.scarv.org`](https://sca3s.scarv.org).
-
+  | Command                   | Description
+  | :------------------------ | :--------------------------------------------------------------- |
+  | `make deps-fetch-harness` | fetch (i.e., download) the target implementation dependencies    |
+  | `make deps-build-harness` | build                  the target implementation dependencies    |
+  | `make      build-harness` | build                  the target implementation                 |
+  | `make      clean-harness` | clean                  the target implementation                 |
+  | `make update`             | fetch and merge any changes from the harness repository          |
+  | `make doxygen`            | build the [Doxygen](http://www.doxygen.nl)-based documentation   |
+  | `make spotless`           | remove *everything* built in `${REPO_HOME}/build`                |
+    
 - The
   `CONTEXT`
   environment variable specifies the
@@ -29,7 +21,7 @@
   | `native`             | The default, native build context                                               |
   | `docker`             | A containerised build context, offered by an architecture-specific Docker image |
 
-- Up to a point, it is reasonable to view this mechanism as somewhat
+  Up to a point, it is reasonable to view this mechanism as somewhat
   over-engineered.  In a sense it is, but, equally, there *are* some
   important motivations for supporting it.
   For example, a pre-built, i.e., containerised, tool-chain will be
