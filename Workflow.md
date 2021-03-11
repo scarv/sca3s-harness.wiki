@@ -59,7 +59,8 @@
 
 - Decide on the 
   [kernel](TargetImpKernel)
-  your target implementation will include;
+  your target implementation will include 
+  (the default is `block`);
   set the associated environment variable, e.g.,
 
   ```sh
@@ -88,15 +89,17 @@
 
 - Decide on the 
   [board](TargetImpBoard)
-  your target implementation will be built for;
+  your target implementation will be built for
+  (the default is `giles`);
   set the associated environment variable, e.g.,
 
   ```sh
-  export BOARD="native"
+  export BOARD="giles"
   ```
 
 - Decide on the 
-  [build context](BuildSystem);
+  [build context](BuildSystem)
+  (the default is `docker`);
   set the associated environment variable, e.g.,
 
   ```sh
@@ -132,10 +135,15 @@
 
 # Step 5: commit  target implementation
 
-    doing so is important, in so far as a "stale" working repository
-    may be rejected when used via
-    [`sca3s.scarv.org`](https://sca3s.scarv.org).
+- Execute
 
+  ```sh
+  make         update
+  ```
+
+  to fetch and merge any changes from the upstream harness repository:
+  it is important to do so, because a "stale" user repository might be 
+  rejected when later used.
 
 - Execute
 
@@ -144,7 +152,7 @@
   git push
   ```    
 
-  to commit and push any changes.
+  to commit and push all changes.
 
 <!--- -------------------------------------------------------------------- --->
 

@@ -6,7 +6,7 @@
   | `make deps-build-harness` | build                  the target implementation dependencies    |
   | `make      build-harness` | build                  the target implementation                 |
   | `make      clean-harness` | clean                  the target implementation                 |
-  | `make update`             | fetch and merge any changes from the harness repository          |
+  | `make update`             | fetch and merge any changes from the upstream harness repository |
   | `make doxygen`            | build the [Doxygen](http://www.doxygen.nl)-based documentation   |
   | `make spotless`           | remove *everything* built in `${REPO_HOME}/build`                |
     
