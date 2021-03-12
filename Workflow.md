@@ -3,15 +3,22 @@
 # Step 1: enroll
 
 - Navigate to the 
-  [SCA3S web-based interface](https://sca3s.scarv.org).
+  [SCA3S web-based interface](https://sca3s.scarv.org);
+  your login credentials are tied to your
+  [GitHub](https://github.com)
+  account.
 
-- Assuming this is the first 
-
-  SCA3S by SCARV would like permission to:
-
-
-- Install
-  `Settings\Applications\Installed GitHub Apps`
+- The first time you try to log in, you'll be prompted to install and 
+  authorise a
+  [GitHub App](https://github.com/apps/sca3s):
+  this connects
+  the SCA3S infrastructure to your
+  [GitHub](https://github.com)
+  account, e.g., allowing access to your repositories.
+  
+- You can verify the app has been installed, and, e.g., configure the
+  access scope, via your
+  [GitHub settings](https://github.com/settings/installations).
 
 <!--- -------------------------------------------------------------------- --->
 
@@ -144,23 +151,23 @@
 
 - *Either*
 
-  1. for a native       build context,
+  1. for a Docker-based build context,
+     execute
+
+     ```sh
+     make      clean-harness
+     make      build-harness
+     ```
+
+     *or*
+
+  2. for a native       build context,
      execute
 
      ```sh
      make      clean-harness
      make deps-fetch-harness
      make deps-build-harness
-     make      build-harness
-     ```
-
-     *or*
-
-  2. for a Docker-based build context,
-     execute
-
-     ```sh
-     make      clean-harness
      make      build-harness
      ```
 
@@ -197,6 +204,9 @@
 ## Local
 
 ## Remote:    manual,    web-based interface
+
+- Navigate to the 
+  [SCA3S web-based interface](https://sca3s.scarv.org).
 
 ## Remote: automatic, commit-based interface
 
