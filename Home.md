@@ -51,6 +51,11 @@ for marking use of it:
   Note that one only need *develop* the first component: the latter 
   two components are *provided* as part of the harness repository.
 
+- The primary use-cases for SCA3S involve acquiring then analysing one 
+  or more trace data sets for a given target implementation; these use
+  a specific, platform-independent
+  [format](TraceFormat).
+
 - [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
   captures 
   an example target implementation which supports

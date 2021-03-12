@@ -254,7 +254,7 @@
   menu item.
 
 - Submit an acquisition job 
-  (i.e., a request to generate a data set from the repository)
+  (i.e., a request to generate a [data set](TraceFormat) from the repository)
   via the
   `Acquire\Submit Job`
   menu item,
@@ -278,7 +278,9 @@
      export BRANCH="sca3s-ci"
      ```
 
-     Note that CI is only possible for some kernels in some modes.
+     Note that, per the 
+     [kernel](TargetImpKernel)
+     documentation, CI is only possible for certain configurations.
 
   2. Submission of the target implementation to a
      [CTF](https://en.wikipedia.org/wiki/Capture_the_flag)-like

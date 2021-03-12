@@ -19,9 +19,16 @@
   - the target performs some computation,  
   - the target transmits an ack(nowledgement) string to the   user.
 
+
+
 - Although less efficient, the protocol used is intentionally text-based 
-  (vs. binary-based) and hence human-readable *and* human-writable.  Any 
-  binary data is communicated using a string composed of
+  (vs. binary-based) and hence human-readable *and* human-writable: in
+  *concept* at least, it is similar to the 
+  ChipWhisperer
+  [SimpleSerial](https://wiki.newae.com/SimpleSerial)
+  protocol.
+
+- Any binary data is communicated using a string composed of
 
   - the sequence length `n`
   - a colon separator, and
