@@ -87,7 +87,7 @@
 # Step 4: develop target implementation
 
 - Decide on the 
-  [kernel](TargetImpKernel)
+  [kernel type](TargetImpKernel)
   your target implementation will include 
   (the default is `block`);
   set the associated environment variable, e.g.,
@@ -131,7 +131,7 @@
 # Step 5: build   target implementation
 
 - Decide on the 
-  [board](TargetImpBoard)
+  [board type](TargetImpBoard)
   your target implementation will be built for
   (the default is `giles`);
   set the associated environment variable, e.g.,
@@ -181,7 +181,7 @@
 - Execute
 
   ```sh
-  make         update
+  make update
   ```
 
   to fetch and merge any changes from the upstream harness repository:
@@ -201,14 +201,68 @@
 
 # Step 7: use     target implementation
 
-## Local
+## Option #1: local use
 
-## Remote:    manual,    web-based interface
+- If you don't have a physical board:
+
+  - Using the `native` board type
+    implies use of the default
+    [GCC](https://en.wikipedia.org/wiki/GNU_Compiler_Collection)
+    compiler, i.e., `gcc`, available in `${PATH}`;
+    the `native` build context
+    performs the build process on the native, host platform.
+
+  - As such, this configuration will produce 
+    `${REPO_HOME}/build/native/target.elf` 
+    which is executable on the host platform:
+    execute
+    it via
+
+    ```sh
+    ./${REPO_HOME}/build/native/target.elf
+    ```
+
+    noting that interaction with it is explained by the
+    [driver](TargetImpDriver)
+    documentation.
+
+  - Assuming the target implementation has no board-specific content
+    (e.g., assembly language),
+    this approach offers a relatively light-weight development method
+    in the sense the whole development cycle is local.
+
+- If you do    have a physical board:
+
+  - The build process will have produced various object files, e.g.,
+  
+    ```sh
+    ${REPO_HOME}/build/${BOARD}/target.elf
+    ${REPO_HOME}/build/${BOARD}/target.bin
+    ${REPO_HOME}/build/${BOARD}/target.hex
+    ```
+
+  - Using the appropriate programming infrastructure, you can program
+    your board with one of them.
+
+## Option #2: remote,    manual use via the    web-based interface
 
 - Navigate to the 
   [SCA3S web-based interface](https://sca3s.scarv.org).
 
-## Remote: automatic, commit-based interface
+- Verify that the user repository is listed under the 
+  `Profile`
+  menu item.
+
+- Submit an acquisition job 
+  (i.e., a request to generate a data set from the repository)
+  via the
+  `Acquire\Submit Job`
+  menu item,
+  selecting the user repository from the drop-down list in the 
+  `Repository Information`
+  section.
+
+## Option #3: remote, automatic use via the commit-based interface
 
 - Automatic use is triggered by a commit into a specific branch in the 
   user repository.  There are two use-cases to consider, which involve 
