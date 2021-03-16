@@ -12,7 +12,9 @@
   authorise a
   [GitHub App](https://github.com/apps/sca3s):
   this connects
-  the SCA3S infrastructure to your
+  the 
+  [SCA3S](https://github.com/scarv/sca3s)
+  infrastructure to your
   [GitHub](https://github.com)
   account, e.g., allowing access to your repositories.
   
