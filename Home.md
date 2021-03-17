@@ -42,7 +42,7 @@ involves various components, which can be visualised as follows
 
 with the numbered annotation referring to the recommended
 [workflow](Workflow)
-for marking use of it:
+for making use of it:
 
 - [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness)
   is termed the
