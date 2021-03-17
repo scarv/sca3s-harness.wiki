@@ -16,7 +16,7 @@
   [SCA3S](https://github.com/scarv/sca3s)
   infrastructure to your
   [GitHub](https://github.com)
-  account, e.g., allowing access to your repositories.
+  account, e.g., allowing read access to your repositories.
   
 - You can verify the app has been installed, and, e.g., configure the
   access scope, via your

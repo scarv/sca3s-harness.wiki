@@ -2,6 +2,35 @@
 
 <!--- -------------------------------------------------------------------- --->
 
+## Conditions
+
+[SCA3S](https://github.com/scarv/sca3s)
+is supported by a
+[research project](https://www.scarv.org):
+it *isn't* a commercial service or product.
+
+- The static  components of 
+  [SCA3S](https://github.com/scarv/sca3s),
+  e.g., the content of various repositories,
+  are typically made available under an open-source
+  [MIT License](https://opensource.org/licenses/MIT).
+
+- The dynamic components of 
+  [SCA3S](https://github.com/scarv/sca3s),
+  i.e., the front- and backends accessible via the web-based interface and/or API,
+  are provided gratis and so on an as is basis:
+  we make no guarantees regarding availability, functionality, nor support, 
+  so users should assume some standard disclaimers
+  (e.g., "use at your own risk", "we accept no liability")
+  apply.
+
+- Funding associated with the
+  [research project](https://www.scarv.org)
+  lasts until 31/01/23, at which point both of the above will go
+  [end-of-life](https://en.wikipedia.org/wiki/End-of-life_product).
+
+<!--- -------------------------------------------------------------------- --->
+
 ## Concepts
 
 [SCA3S](https://github.com/scarv/sca3s)
@@ -67,30 +96,5 @@ for marking use of it:
   an example target implementation which supports
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
   using the `block` kernel in `enc` (i.e., encryption) mode.
-
-
-<!--- -------------------------------------------------------------------- --->
-
-## Conditions
-
-[SCA3S](https://github.com/scarv/sca3s)
-is supported by a
-[research project](https://www.scarv.org):
-it *isn't* a commercial service or product.
-
-- The static  components of 
-  [SCA3S](https://github.com/scarv/sca3s),
-  e.g., the content of various repositories,
-  are typically made available under an open-source
-  [MIT License](https://opensource.org/licenses/MIT).
-
-- The dynamic components of 
-  [SCA3S](https://github.com/scarv/sca3s),
-  i.e., the front- and backends accessible via the web-based interface and/or API,
-  are provided gratis and so on an as is basis:
-  we make no guarantees regarding availability, functionality, nor support, 
-  so users should assume some standard disclaimers
-  (e.g., "use at your own risk", "we accept no liability")
-  apply.
 
 <!--- -------------------------------------------------------------------- --->
