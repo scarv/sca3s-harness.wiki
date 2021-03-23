@@ -1,4 +1,4 @@
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 1: enroll
 
@@ -22,7 +22,7 @@
   access scope, via your
   [GitHub settings](https://github.com/settings/installations).
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 2: create user repository
 
@@ -46,7 +46,7 @@
       or
     - using it as a [template](https://help.github.com/en/articles/creating-a-repository-from-a-template).
   
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 3: clone  user repository
 
@@ -84,7 +84,7 @@
   `REPO_HOME`
   environment variable is set appropriately.
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 4: develop target implementation
 
@@ -128,7 +128,7 @@
 
   is part of the provided harness and should remain unchanged.
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 5: build   target implementation
 
@@ -176,7 +176,7 @@
   which, *if* the build succeeds, should produce associated artifacts in
   `${REPO_HOME}/build/${BOARD}`.
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 6: commit  target implementation
 
@@ -199,7 +199,7 @@
 
   to commit and push all changes.
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 # Step 7: use     target implementation
 
@@ -345,4 +345,4 @@
     to commit and push all changes, 
     and thereby trigger use.
 
-<!--- -------------------------------------------------------------------- --->
+---

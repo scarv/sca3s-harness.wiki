@@ -1,6 +1,6 @@
 # [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness) wiki
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 ## Conditions
 
@@ -29,16 +29,16 @@ it *isn't* a commercial service or product.
   lasts until 31/01/23, at which point both of the above will go
   [end-of-life](https://en.wikipedia.org/wiki/End-of-life_product).
 
-<!--- -------------------------------------------------------------------- --->
+---
 
 ## Concepts
 
 [SCA3S](https://github.com/scarv/sca3s)
 involves various components, which can be visualised as follows
 
- <p>
- <img align='center' src='image/infrastructure.png'> 
-</p>
+
+![Infrastructure Diagram](/static/images/wiki/infrastructure.png)
+
 
 with the numbered annotation referring to the recommended
 [workflow](Workflow)
@@ -97,4 +97,4 @@ for making use of it:
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
   using the `block` kernel in `enc` (i.e., encryption) mode.
 
-<!--- -------------------------------------------------------------------- --->
+---

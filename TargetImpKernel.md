@@ -1,4 +1,4 @@
-<!--- -------------------------------------------------------------------- --->
+---
 
 - The
   `KERNEL`
@@ -16,4 +16,4 @@
   noting that the last column specifies whether a given kernel in a
   given mode is supported by the CI process.
 
-<!--- -------------------------------------------------------------------- --->
+---

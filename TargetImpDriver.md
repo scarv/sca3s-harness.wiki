@@ -1,4 +1,4 @@
-<!--- -------------------------------------------------------------------- --->
+---
 
 - The model of communication between a user and the target implementation
   is illustrated by the following:
@@ -144,4 +144,4 @@
      +10:0A940BB5416EF045F1C39458C653EA5A
      ```
 
-<!--- -------------------------------------------------------------------- --->
+---
