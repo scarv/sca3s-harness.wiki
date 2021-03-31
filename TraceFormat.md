@@ -19,7 +19,7 @@
   1. Kernel-agnostic 
      [datasets](https://docs.h5py.org/en/stable/high/dataset.html):
 
-     - `trace/trigger`.
+     - `trace/trigger`:
        - type: an array of shape `( n, m )`, each element of which is of a type matching `signal_dtype`.
        - purpose: `fd[ 'trace/trigger' ][ i, j ]` 
                   is the 

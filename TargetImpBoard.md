@@ -22,12 +22,18 @@
   requires several configuration files:
 
   1. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/Dockerfile.in`,
-     which specifies a build script                        for the Docker build context,
+     which specifies a build script                        for the
+     [Docker](https://www.docker.com)
+     build context,
   2. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_docker`,
-     which specifies configuration, to the build system, about the Docker build context,
+     which specifies configuration, to the build system, about the
+     [Docker](https://www.docker.com)
+     build context,
   3. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_target`
-     which specifies configuration, to the build system, about the target implementation,
+     which specifies configuration, to the build system, about the
+     target implementation,
   4. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_deps`
-     which specifies configuration, to the build system, about the target implementation dependencies.
+     which specifies configuration, to the build system, about the
+     target implementation dependencies.
 
 <!--- -------------------------------------------------------------------- --->

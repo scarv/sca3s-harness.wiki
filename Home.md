@@ -1,5 +1,3 @@
-# [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness) wiki
-
 <!--- -------------------------------------------------------------------- --->
 
 ## Conditions
