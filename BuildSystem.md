@@ -3,6 +3,7 @@
   | Command                   | Description
   | :------------------------ | :--------------------------------------------------------------- |
   | `make deps-fetch-harness` | fetch (i.e., download) the target implementation dependencies    |
+  | `make deps-patch-harness` | patch                  the target implementation dependencies    |
   | `make deps-build-harness` | build                  the target implementation dependencies    |
   | `make      build-harness` | build                  the target implementation                 |
   | `make      clean-harness` | clean                  the target implementation                 |
@@ -51,6 +52,7 @@
   ```sh
   make      clean-harness
   make deps-fetch-harness
+  make deps-patch-harness
   make deps-build-harness
   make      build-harness
   ```

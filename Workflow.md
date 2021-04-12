@@ -173,6 +173,7 @@
      ```sh
      make      clean-harness
      make deps-fetch-harness
+     make deps-patch-harness
      make deps-build-harness
      make      build-harness
      ```
