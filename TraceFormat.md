@@ -60,13 +60,13 @@
                   is high (or "armed").
 
      - `tvla/lhs`:
-       - type: an array of shape `( n/2, )`, each element of which is of type 'i8'.
+       - type: an array of shape `( n/2, )`, each element of which is of type `i8`.
        - purpose: for a TLVA-based acquisition policy, this is the set of 
                   `i` for which the `i`-th acquisition is part of the  left-hand set,
                   e.g., "fixed"  for a "fixed-vs-random" policy.
 
      - `tvla/rhs`:
-       - type: an array of shape `( n/2, )`, each element of which is of type 'i8'.
+       - type: an array of shape `( n/2, )`, each element of which is of type `i8`.
        - purpose: for a TLVA-based acquisition policy, this is the set of 
                   `i` for which the `i`-th acquisition is part of the right-hand set,
                   e.g., "random" for a "fixed-vs-random" policy.

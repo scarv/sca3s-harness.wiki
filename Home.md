@@ -1,5 +1,16 @@
 <!--- -------------------------------------------------------------------- --->
 
+## Contact
+
+- raise an
+  [issue](https://github.com/scarv/sca3s-harness/issues),
+- raise a
+  [pull request](https://github.com/scarv/sca3s-harness/pulls),
+- drop us an 
+  [email](mailto:sca3s@scarv.org).
+
+<!--- -------------------------------------------------------------------- --->
+
 ## Conditions
 
 [SCA3S](https://github.com/scarv/sca3s)
