@@ -1,4 +1,13 @@
-# [`scarv/sca3s-harness`](https://github.com/scarv/sca3s-harness) wiki
+<!--- -------------------------------------------------------------------- --->
+
+## Contact
+
+- raise an
+  [issue](https://github.com/scarv/sca3s-harness/issues),
+- raise a
+  [pull request](https://github.com/scarv/sca3s-harness/pulls),
+- drop us an 
+  [email](mailto:sca3s@scarv.org).
 
 ---
 
@@ -17,7 +26,7 @@ it *isn't* a commercial service or product.
 
 - The dynamic components of 
   [SCA3S](https://github.com/scarv/sca3s),
-  i.e., the front- and backends accessible via the web-based interface and/or API,
+  i.e., the front- and back-ends accessible via the web-based interface and/or API,
   are provided gratis and so on an as is basis:
   we make no guarantees regarding availability, functionality, nor support, 
   so users should assume some standard disclaimers

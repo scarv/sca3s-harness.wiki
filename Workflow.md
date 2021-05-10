@@ -26,7 +26,7 @@
 
 # Step 2: create user repository
 
-- *Either*
+- *Either* use
 
   - the 
     [GitHub CLI](https://github.com/cli/cli), 
@@ -153,7 +153,9 @@
 
 - *Either*
 
-  1. for a Docker-based build context,
+  1. for a 
+     [Docker](https://www.docker.com)-based 
+     build context,
      execute
 
      ```sh
@@ -163,12 +165,15 @@
 
      *or*
 
-  2. for a native       build context,
+  2. for a 
+     native
+     build context,
      execute
 
      ```sh
      make      clean-harness
      make deps-fetch-harness
+     make deps-patch-harness
      make deps-build-harness
      make      build-harness
      ```

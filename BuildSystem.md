@@ -3,6 +3,7 @@
   | Command                   | Description
   | :------------------------ | :--------------------------------------------------------------- |
   | `make deps-fetch-harness` | fetch (i.e., download) the target implementation dependencies    |
+  | `make deps-patch-harness` | patch                  the target implementation dependencies    |
   | `make deps-build-harness` | build                  the target implementation dependencies    |
   | `make      build-harness` | build                  the target implementation                 |
   | `make      clean-harness` | clean                  the target implementation                 |
@@ -16,10 +17,10 @@
   build context
   within which the build process is executed:
 
-  | Context              | Description                                                                     |
-  | :------------------- | :------------------------------------------------------------------------------ |
-  | `native`             | The default, native build context                                               |
-  | `docker`             | A containerised build context, offered by an architecture-specific Docker image |
+  | Context              | Description                                                                                               |
+  | :------------------- | :-------------------------------------------------------------------------------------------------------- |
+  | `native`             | The default, native build context                                                                         |
+  | `docker`             | A containerised build context, offered by an architecture-specific [Docker](https://www.docker.com) image |
 
   Up to a point, it is reasonable to view this mechanism as somewhat
   over-engineered.  In a sense it is, but, equally, there *are* some
@@ -29,9 +30,10 @@
   you can build a target implementation locally via this mechanism,
   you can be confident it will *also* build remotely.
 
-- Each architecture-specific Docker image is built using
-  the content housed in
-  `${REPO_HOME}/src/docker`
+- Each architecture-specific 
+  [Docker](https://www.docker.com)
+  image is built using the content housed in
+  `${REPO_HOME}/src/docker`.
   However,
   *there is no need to do this manually*:
   a pre-built image can (and will) be pulled from
@@ -50,6 +52,7 @@
   ```sh
   make      clean-harness
   make deps-fetch-harness
+  make deps-patch-harness
   make deps-build-harness
   make      build-harness
   ```
