@@ -113,9 +113,9 @@
      ```
      ?kernel_id
      +0.1.0:block:aes/enc
-     ?kernel_data <
-     +r,k,m
      ?kernel_data >
+     +r,k,m
+     ?kernel_data <
      +c
      ?data r
      +04:00000000
