@@ -66,24 +66,32 @@
 
 - The driver supports the following command set:
 
-  - Query the size (measured in bytes) of a register.
+  - Query the allocated size (measured in bytes) of a register.
     - `req` syntax: `?data ${REGISTER}`
     - `ack` syntax: `-` on failure, or `+${VALUE}` on success
 
-  - Read  content from a register.
-    - `req` syntax: `<data ${REGISTER}`
+  - Query the used      size (measured in bytes) of a register.
+    - `req` syntax: `#data ${REGISTER}`
     - `ack` syntax: `-` on failure, or `+${VALUE}` on success
 
   - Write content into a register.
     - `req` syntax: `>data ${REGISTER} ${VALUE}`
     - `ack` syntax: `-` on failure, or `+` on success
 
+  - Read  content from a register.
+    - `req` syntax: `<data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+
   - Query the kernel identifier.
     - `req` syntax: `?kernel_id`
     - `ack` syntax: `-` on failure, or `+${ID}`    on success
 
-  - Query the kernel       data:
-    - `req` syntax: `?kernel_data [<|>]`
+  - Query the kernel writable data:
+    - `req` syntax: `>kernel_data
+    - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
+
+  - Query the kernel readable data:
+    - `req` syntax: `<kernel_data`
     - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
 
   - Execute the kernel prologue.
@@ -113,18 +121,18 @@
      ```
      ?kernel_id
      +0.1.0:block:aes/enc
-     ?kernel_data >
+     >kernel_data
      +r,k,m
-     ?kernel_data <
-     +c
+     <kernel_data
+     +tsc,c
      ?data r
-     +04:00000000
+     +01:00
      ?data k
-     +04:10000000
+     +01:10
      ?data m
-     +04:10000000
+     +01:10
      ?data c
-     +04:10000000
+     +01:10
      ```
 
   2. Use   the kernel:
