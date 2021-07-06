@@ -73,7 +73,7 @@
 
      - `perf/cycle`:
        - type: an array of shape `( n, )`, each element of which is of type `<u8`.
-       - purpose: `fd[ 'perf/duration' ][ i ]`
+       - purpose: `fd[ 'perf/cycle' ][ i ]`
                   records the time taken to execute the kernel
                   (or, more specifically, period where `trace/trigger` is high)
                   during the `i`-th acquisition,
@@ -138,14 +138,6 @@
 
      - `block`
 
-       - `r`:
-         - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'r' ][ i ]` 
-                    is a sequence of bytes representing the 
-                    randomness 
-                    used as input or output, by the kernel,
-                    during the `i`-th acquisition.
-
        - `k`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
          - purpose: `fd[ 'k' ][ i ]` 
@@ -174,10 +166,6 @@
      [attributes](https://docs.h5py.org/en/stable/high/attr.html):
 
      - `block`
-
-       - `kernel_sizeof_r`:
-         - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'r' ][ i ]`.
 
        - `kernel_sizeof_k`
          - type: `<u8`.

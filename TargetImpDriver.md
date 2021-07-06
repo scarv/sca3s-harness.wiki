@@ -19,8 +19,6 @@
   - the target performs some computation,  
   - the target transmits an ack(nowledgement) string to the   user.
 
-
-
 - Although less efficient, the protocol used is intentionally text-based 
   (vs. binary-based) and hence human-readable *and* human-writable: in
   *concept* at least, it is similar to the 
@@ -51,18 +49,25 @@
 
 - The kernel state is reflected by a set of named registers:
 
-  - There are a set of kernel-specific registers: 
-    for example, the `block` (i.e., block cipher) kernel supports registers
-    `r` (randomness),
-    `k` (cipher key),
-    `m`  (plaintext),
-    and
-    `c` (ciphertext).
-
   - There are a set of kernel-agnostic registers:
-    for example, all kernels support a
-    [Time Stamp Counter (TSC)](https://en.wikipedia.org/wiki/Time_Stamp_Counter)
-    register `tsc`. 
+    for example, all kernels support 
+
+    - `fec`,
+      a register that contains the function exit code,
+    - `fcc`,
+      a register that contains the function cycle count,
+    - `esr`
+      a register that contains the externally supplied randomness.
+
+  - There are a set of kernel-specific registers: 
+    for example, the `block` (i.e., block cipher) kernel supports
+
+    - `k`,
+      a register that contains the cipher key,
+    - `m`,
+      a register that contains the  plaintext data,
+    - `c`,
+      a register that contains the ciphertext data.
 
 - The driver supports the following command set:
 
@@ -87,7 +92,7 @@
     - `ack` syntax: `-` on failure, or `+${ID}`    on success
 
   - Query the kernel writable data:
-    - `req` syntax: `>kernel_data
+    - `req` syntax: `>kernel_data`
     - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
 
   - Query the kernel readable data:
@@ -107,14 +112,14 @@
     - `ack` syntax: `-` on failure, or `+` on success
   
   - Execute a NOP.
-    - `req` syntax: `!nop`
+    - `req` syntax: `!kernel_nop`
     - `ack` syntax: `-` on failure, or `+` on success
 
 - Putting all of the above together, consider use of
   [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
   an example target implementation which supports
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
-  using the `block` kernel in `enc` (i.e., encryption) mode:
+  using the `block` kernel in encryption mode:
 
   1. Query the kernel:
 
@@ -122,11 +127,9 @@
      ?kernel_id
      +0.1.0:block:aes/enc
      >kernel_data
-     +r,k,m
+     +esr,k,m
      <kernel_data
-     +tsc,c
-     ?data r
-     +01:00
+     +fec,fcc,c
      ?data k
      +01:10
      ?data m
