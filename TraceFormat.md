@@ -136,14 +136,20 @@
   3. Kernel-specific 
      [datasets](https://docs.h5py.org/en/stable/high/dataset.html):
 
-     - `block`
+     - `aead`
 
        - `k`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
          - purpose: `fd[ 'k' ][ i ]` 
                     is a sequence of bytes representing the 
                     cipher key
-                    used as input or output, by the kernel,
+                    during the `i`-th acquisition.
+
+       - `a`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'a' ][ i ]` 
+                    is a sequence of bytes representing the 
+                    associated data
                     during the `i`-th acquisition.
 
        - `m`:
@@ -151,7 +157,6 @@
          - purpose: `fd[ 'r' ][ i ]` 
                     is a sequence of bytes representing the 
                      plaintext
-                    used as input or output, by the kernel,
                     during the `i`-th acquisition.
 
        - `c`:
@@ -159,11 +164,83 @@
          - purpose: `fd[ 'c' ][ i ]` 
                     is a sequence of bytes representing the 
                     ciphertext
-                    used as input or output, by the kernel,
+                    during the `i`-th acquisition.
+
+     - `block`
+
+       - `k`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'k' ][ i ]` 
+                    is a sequence of bytes representing the 
+                    cipher key
+                    during the `i`-th acquisition.
+
+       - `m`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'r' ][ i ]` 
+                    is a sequence of bytes representing the 
+                     plaintext
+                    during the `i`-th acquisition.
+
+       - `c`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'c' ][ i ]` 
+                    is a sequence of bytes representing the 
+                    ciphertext
+                    during the `i`-th acquisition.
+
+     - `function`
+
+       - `x`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'x' ][ i ]` 
+                    is a sequence of bytes representing the 
+                     input to   `r = f( x )`
+                    during the `i`-th acquisition.
+
+       - `r`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'r' ][ i ]` 
+                    is a sequence of bytes representing the 
+                    output from `r = f( x )`
+                    during the `i`-th acquisition.
+
+     - `hash`
+
+       - `m`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'm' ][ i ]` 
+                    is a sequence of bytes representing the 
+                    message
+                    during the `i`-th acquisition.
+
+       - `d`:
+         - type: an array of shape `( n, )`, each element of which is of type `B`.
+         - purpose: `fd[ 'd' ][ i ]` 
+                    is a sequence of bytes representing the 
+                     digest
                     during the `i`-th acquisition.
 
   4. Kernel-specific
      [attributes](https://docs.h5py.org/en/stable/high/attr.html):
+
+     - `aead`
+
+       - `sizeof_k`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'k' ][ i ]`.
+
+       - `sizeof_a`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'a' ][ i ]`.
+
+       - `sizeof_m`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'm' ][ i ]`.
+
+       - `sizeof_c`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'c' ][ i ]`.
 
      - `block`
 
@@ -178,6 +255,26 @@
        - `sizeof_c`
          - type: `<u8`.
          - purpose: the number of bytes in each `fd[ 'c' ][ i ]`.
+
+     - `function`
+
+       - `sizeof_x`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'x' ][ i ]`.
+
+       - `sizeof_r`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'r' ][ i ]`.
+
+     - `hash`
+
+       - `sizeof_m`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'm' ][ i ]`.
+
+       - `sizeof_d`
+         - type: `<u8`.
+         - purpose: the number of bytes in each `fd[ 'd' ][ i ]`.
 
 - For example, image you download the data set
   `${DATASET}.hdf5.gz`
