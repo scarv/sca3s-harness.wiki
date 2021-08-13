@@ -167,15 +167,15 @@
 
      - `block`
 
-       - `kernel_sizeof_k`
+       - `sizeof_k`
          - type: `<u8`.
          - purpose: the number of bytes in each `fd[ 'k' ][ i ]`.
 
-       - `kernel_sizeof_m`
+       - `sizeof_m`
          - type: `<u8`.
          - purpose: the number of bytes in each `fd[ 'm' ][ i ]`.
 
-       - `kernel_sizeof_c`
+       - `sizeof_c`
          - type: `<u8`.
          - purpose: the number of bytes in each `fd[ 'c' ][ i ]`.
 
@@ -222,9 +222,9 @@
   4. Inspect the size
 
      ```python
-     fd.attrs[ 'kernel_sizeof_k' ]
-     fd.attrs[ 'kernel_sizeof_m' ]
-     fd.attrs[ 'kernel_sizeof_c' ]
+     fd.attrs[ 'sizeof_k' ]
+     fd.attrs[ 'sizeof_m' ]
+     fd.attrs[ 'sizeof_c' ]
      ```
 
      and (hexadecimal) value of the 
