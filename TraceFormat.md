@@ -93,43 +93,43 @@
   2. Kernel-agnostic 
      [attributes](https://docs.h5py.org/en/stable/high/attr.html):
 
-     - `driver_id`:
+     - `board/driver_id`:
        - type: `str`.
        - purpose: an identifier     for the driver used during acquisition
                   (as reported by [`?kernel`](TargetImpDriver)).
 
-     - `driver_version`:
+     - `board/driver_version`:
        - type: `str`.
        - purpose: a  version number for the driver used during acquisition
                   (as reported by [`?kernel`](TargetImpDriver)).
 
-     - `kernel_id`: 
+     - `board/kernel_id`: 
        - type: `str`.
        - purpose: an identifier     for the kernel used during acquisition
                   (as reported by [`?kernel`](TargetImpDriver)).
 
-     - `kernel_io`:
+     - `board/kernel_io`:
        - type: `str` (more specifically, a `dict` encoded as a `str`).
        - purpose: a specification   for the kernel interface
                   (as reported by [`>kernel`](TargetImpDriver) and [`<kernel`](TargetImpDriver)).
 
-     - `signal_dtype`:
+     - `scope/signal_dtype`:
        - type: `str`.
        - purpose: the data type of samples in each waveform.
 
-     - `signal_samples`:
+     - `scope/signal_samples`:
        - type: `<u8`.
        - purpose: the number of samples acquired per waveform.
 
-     - `signal_resolution`:
+     - `scope/signal_resolution`:
        - type: `<u8`.
        - purpose: the acquisition resolution, i.e., number of bits used to represent each sample.
 
-     - `signal_interval`:
+     - `scope/signal_interval`:
        - type: `<f8`.
        - purpose: the acquisition   interval, i.e., time between samples.
 
-     - `signal_duration`:
+     - `scope/signal_duration`:
        - type: `<f8`.
        - purpose: the acquisition   duration, i.e., total time.
 
