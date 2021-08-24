@@ -42,7 +42,7 @@
        - purpose: `fd[ 'crop/trigger'  ][ i ]` 
                   is a
                   region reference which "crops" 
-                  `fd[ 'trace/trigger' ]`
+                  `fd[ 'trace/trigger' ][ i ]`
                   to a period where the kernel is executed, i.e.,
                       the period where
                   `fd[ 'trace/trigger' ][ i ]` 
@@ -53,7 +53,7 @@
        - purpose: `fd[ 'crop/signal'   ][ i ]` 
                   is a
                   region reference which "crops" 
-                  `fd[ 'trace/signal'  ]`
+                  `fd[ 'trace/signal'  ][ i ]`
                   to a period where the kernel is executed, i.e., 
                       the period where
                   `fd[ 'trace/trigger' ][ i ]` 
@@ -96,22 +96,22 @@
      - `driver_id`:
        - type: `str`.
        - purpose: an identifier     for the driver used during acquisition
-                  (as reported by [`?kernel_id`](TargetImpDriver)).
+                  (as reported by [`?kernel`](TargetImpDriver)).
 
      - `driver_version`:
        - type: `str`.
        - purpose: a  version number for the driver used during acquisition
-                  (as reported by [`?kernel_id`](TargetImpDriver)).
+                  (as reported by [`?kernel`](TargetImpDriver)).
 
      - `kernel_id`: 
        - type: `str`.
        - purpose: an identifier     for the kernel used during acquisition
-                  (as reported by [`?kernel_id`](TargetImpDriver)).
+                  (as reported by [`?kernel`](TargetImpDriver)).
 
      - `kernel_io`:
        - type: `str` (more specifically, a `dict` encoded as a `str`).
        - purpose: a specification   for the kernel interface
-                  (as reported by [`?kernel_data <`](TargetImpDriver) and [`?kernel_data >`](TargetImpDriver)).
+                  (as reported by [`>kernel`](TargetImpDriver) and [`<kernel`](TargetImpDriver)).
 
      - `signal_dtype`:
        - type: `str`.
@@ -136,145 +136,193 @@
   3. Kernel-specific 
      [datasets](https://docs.h5py.org/en/stable/high/dataset.html):
 
-     - `aead`
+     - `aead`:
 
-       - `k`:
+       - `data/k`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'k' ][ i ]` 
+         - purpose: `fd[ 'data/k' ][ i ]` 
                     is a sequence of bytes representing the 
                     cipher key
                     during the `i`-th acquisition.
 
-       - `a`:
+       - `data/a`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'a' ][ i ]` 
+         - purpose: `fd[ 'data/a' ][ i ]` 
                     is a sequence of bytes representing the 
                     associated data
                     during the `i`-th acquisition.
 
-       - `m`:
+       - `data/m`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'r' ][ i ]` 
+         - purpose: `fd[ 'data/m' ][ i ]` 
                     is a sequence of bytes representing the 
                      plaintext
                     during the `i`-th acquisition.
 
-       - `c`:
+       - `data/c`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'c' ][ i ]` 
+         - purpose: `fd[ 'data/c' ][ i ]` 
                     is a sequence of bytes representing the 
                     ciphertext
                     during the `i`-th acquisition.
 
-     - `block`
+       plus, for *each* of the above, say `t`,
 
-       - `k`:
+       - `data/usedof_t`:
+         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - purpose: `fd[ 'data/usedof_t' ][ i ]` 
+                    is a
+                    region reference which "crops" 
+                    `fd[ 'data/t'        ][ i ]`
+                    to the *used* (vs. allocated) size;
+                    for fixed-size registers the two are equivalent, but for variable-sized 
+                    registers use of the region reference avoids any out-of-bounds content.
+
+     - `block`:
+
+       - `data/k`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'k' ][ i ]` 
+         - purpose: `fd[ 'data/k' ][ i ]` 
                     is a sequence of bytes representing the 
                     cipher key
                     during the `i`-th acquisition.
 
-       - `m`:
+       - `data/m`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'r' ][ i ]` 
+         - purpose: `fd[ 'data/m' ][ i ]` 
                     is a sequence of bytes representing the 
                      plaintext
                     during the `i`-th acquisition.
 
-       - `c`:
+       - `data/c`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'c' ][ i ]` 
+         - purpose: `fd[ 'data/c' ][ i ]` 
                     is a sequence of bytes representing the 
                     ciphertext
                     during the `i`-th acquisition.
 
-     - `function`
+       plus, for *each* of the above, say `t`,
 
-       - `x`:
+       - `data/usedof_t`:
+         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - purpose: `fd[ 'data/usedof_t' ][ i ]` 
+                    is a
+                    region reference which "crops" 
+                    `fd[ 'data/t'        ][ i ]`
+                    to the *used* (vs. allocated) size;
+                    for fixed-size registers the two are equivalent, but for variable-sized 
+                    registers use of the region reference avoids any out-of-bounds content.
+
+     - `function`:
+
+       - `data/x`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'x' ][ i ]` 
+         - purpose: `fd[ 'data/x' ][ i ]` 
                     is a sequence of bytes representing the 
                      input to   `r = f( x )`
                     during the `i`-th acquisition.
 
-       - `r`:
+       - `data/r`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'r' ][ i ]` 
+         - purpose: `fd[ 'data/r' ][ i ]` 
                     is a sequence of bytes representing the 
                     output from `r = f( x )`
                     during the `i`-th acquisition.
 
-     - `hash`
+       plus, for *each* of the above, say `t`,
 
-       - `m`:
+       - `data/usedof_t`:
+         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - purpose: `fd[ 'data/usedof_t' ][ i ]` 
+                    is a
+                    region reference which "crops" 
+                    `fd[ 'data/t'        ][ i ]`
+                    to the *used* (vs. allocated) size;
+                    for fixed-size registers the two are equivalent, but for variable-sized 
+                    registers use of the region reference avoids any out-of-bounds content.
+
+     - `hash`:
+
+       - `data/m`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'm' ][ i ]` 
+         - purpose: `fd[ 'data/m' ][ i ]` 
                     is a sequence of bytes representing the 
                     message
                     during the `i`-th acquisition.
 
-       - `d`:
+       - `data/d`:
          - type: an array of shape `( n, )`, each element of which is of type `B`.
-         - purpose: `fd[ 'd' ][ i ]` 
+         - purpose: `fd[ 'data/d' ][ i ]` 
                     is a sequence of bytes representing the 
                      digest
                     during the `i`-th acquisition.
 
+       plus, for *each* of the above, say `t`,
+
+       - `data/usedof_t`:
+         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - purpose: `fd[ 'data/usedof_t' ][ i ]` 
+                    is a
+                    region reference which "crops" 
+                    `fd[ 'data/t'        ][ i ]`
+                    to the *used* (vs. allocated) size;
+                    for fixed-size registers the two are equivalent, but for variable-sized 
+                    registers use of the region reference avoids any out-of-bounds content.
+
   4. Kernel-specific
      [attributes](https://docs.h5py.org/en/stable/high/attr.html):
 
-     - `aead`
+     - `aead`:
 
-       - `sizeof_k`
+       - `kernel/sizeof_k`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'k' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/k' ][ i ]`.
 
-       - `sizeof_a`
+       - `kernel/sizeof_a`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'a' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/a' ][ i ]`.
 
-       - `sizeof_m`
+       - `kernel/sizeof_m`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'm' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/m' ][ i ]`.
 
-       - `sizeof_c`
+       - `kernel/sizeof_c`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'c' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/c' ][ i ]`.
 
-     - `block`
+     - `block`:
 
-       - `sizeof_k`
+       - `kernel/sizeof_k`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'k' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/k' ][ i ]`.
 
-       - `sizeof_m`
+       - `kernel/sizeof_m`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'm' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/m' ][ i ]`.
 
-       - `sizeof_c`
+       - `kernel/sizeof_c`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'c' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/c' ][ i ]`.
 
-     - `function`
+     - `function`:
 
-       - `sizeof_x`
+       - `kernel/sizeof_x`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'x' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/x' ][ i ]`.
 
-       - `sizeof_r`
+       - `kernel/sizeof_r`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'r' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/r' ][ i ]`.
 
-     - `hash`
+     - `hash`:
 
-       - `sizeof_m`
+       - `kernel/sizeof_m`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'm' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/m' ][ i ]`.
 
-       - `sizeof_d`
+       - `kernel/sizeof_d`:
          - type: `<u8`.
-         - purpose: the number of bytes in each `fd[ 'd' ][ i ]`.
+         - purpose: the allocated size of each `fd[ 'data/d' ][ i ]`.
 
 - For example, image you download the data set
   `${DATASET}.hdf5.gz`
@@ -312,24 +360,24 @@
   3. Inspect the driver and kernel identifiers:
 
      ```python
-     fd.attrs[ 'driver_id' ]
-     fd.attrs[ 'kernel_id' ]
+     fd.attrs[ 'board/driver_id' ]
+     fd.attrs[ 'board/kernel_id' ]
      ```
 
   4. Inspect the size
 
      ```python
-     fd.attrs[ 'sizeof_k' ]
-     fd.attrs[ 'sizeof_m' ]
-     fd.attrs[ 'sizeof_c' ]
+     fd.attrs[ 'kernel/sizeof_k' ]
+     fd.attrs[ 'kernel/sizeof_m' ]
+     fd.attrs[ 'kernel/sizeof_c' ]
      ```
 
      and (hexadecimal) value of the 
 
      ```python
-     binascii.b2a_hex( fd[ 'k' ][ 0 ] )
-     binascii.b2a_hex( fd[ 'm' ][ 0 ] )
-     binascii.b2a_hex( fd[ 'c' ][ 0 ] )
+     binascii.b2a_hex( fd[ 'data/k' ][ 0 ] )
+     binascii.b2a_hex( fd[ 'data/m' ][ 0 ] )
+     binascii.b2a_hex( fd[ 'data/c' ][ 0 ] )
      ```
 
      0-th cipher key, plaintext, and ciphertext.

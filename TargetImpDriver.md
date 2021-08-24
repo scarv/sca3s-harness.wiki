@@ -69,51 +69,73 @@
     - `c`,
       a register that contains the ciphertext data.
 
+  - The identifier string for a register is a sequence of characters from
+
+    - `>`
+      to denote an  input            register (i.e., which is written into),
+    - `<`
+      to denote an output            register (i.e., which is read    from),
+    - `#`
+      to denote a  variable-size     register,
+    - `$`
+      to denote a  security-critical register (e.g., key material),
+
+    noting that
+
+    - the order of characters is irrelevant: `<#` is equivalent to `#<`,
+      for example,
+    - a given register can have *both* input *and* output roles, i.e., can
+      include `>`, `<`, *or* `><`.
+
 - The driver supports the following command set:
 
-  - Query the allocated size (measured in bytes) of a register.
+  - Query identifier string                   or "`typeof`" for a register.
     - `req` syntax: `?data ${REGISTER}`
-    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+    - `ack` syntax: `-` on failure, or `+${STRING}`       on success
 
-  - Query the used      size (measured in bytes) of a register.
+  - Query allocated size (measured in bytes), or "`sizeof`" for a register.
+    - `req` syntax: `|data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}`        on success
+
+  - Query used      size (measured in bytes), or "`usedof`" for a register.
     - `req` syntax: `#data ${REGISTER}`
-    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+    - `ack` syntax: `-` on failure, or `+${VALUE}`        on success
 
   - Write content into a register.
     - `req` syntax: `>data ${REGISTER} ${VALUE}`
-    - `ack` syntax: `-` on failure, or `+` on success
+    - `ack` syntax: `-` on failure, or `+`                on success
 
   - Read  content from a register.
     - `req` syntax: `<data ${REGISTER}`
-    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+    - `ack` syntax: `-` on failure, or `+${VALUE}`        on success
 
-  - Query the kernel identifier.
-    - `req` syntax: `?kernel_id`
-    - `ack` syntax: `-` on failure, or `+${ID}`    on success
+  - Query identifier string for                     the kernel.
+    - `req` syntax: `?kernel`
+    - `ack` syntax: `-` on failure, or `+${STRING}`       on success
 
-  - Query the kernel writable data:
-    - `req` syntax: `>kernel_data`
-    - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
+  - Query writable data     for (i.e.,  input into) the kernel 
+    - `req` syntax: `>kernel`
+    - `ack` syntax: `-` on failure, or `+${REGISTER},...` on success
 
-  - Query the kernel readable data:
-    - `req` syntax: `<kernel_data`
-    - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
+  - Query readable data     for (i.e., output from) the kernel.
+    - `req` syntax: `<kernel`
+    - `ack` syntax: `-` on failure, or `+${REGISTER},...` on success
 
   - Execute the kernel prologue.
     - `req` syntax: `!kernel_prologue`
-    - `ack` syntax: `-` on failure, or `+` on success
+    - `ack` syntax: `-` on failure, or `+`                on success
   
   - Execute the kernel.
     - `req` syntax: `!kernel`
-    - `ack` syntax: `-` on failure, or `+` on success
+    - `ack` syntax: `-` on failure, or `+`                on success
   
   - Execute the kernel epilogue.
     - `req` syntax: `!kernel_epilogue`
-    - `ack` syntax: `-` on failure, or `+` on success
+    - `ack` syntax: `-` on failure, or `+`                on success
   
   - Execute a NOP.
     - `req` syntax: `!kernel_nop`
-    - `ack` syntax: `-` on failure, or `+` on success
+    - `ack` syntax: `-` on failure, or `+`                on success
 
 - Putting all of the above together, consider use of
   [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
@@ -124,17 +146,24 @@
   1. Query the kernel:
 
      ```
-     ?kernel_id
+     ?kernel
      +0.1.0:block:aes/enc
-     >kernel_data
+     >kernel
      +esr,k,m
-     <kernel_data
+     <kernel
      +fec,fcc,c
+
      ?data k
+     +>$
+     |data k
      +01:10
      ?data m
+     +>
+     |data m
      +01:10
      ?data c
+     +<
+     |data c
      +01:10
      ```
 
