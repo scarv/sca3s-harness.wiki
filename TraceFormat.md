@@ -169,12 +169,10 @@
        plus, for *each* of the above, say `t`,
 
        - `data/usedof_t`:
-         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - type: an array of shape `( n, )`, each element of which is of type '<u8'.
          - purpose: `fd[ 'data/usedof_t' ][ i ]` 
-                    is a
-                    region reference which "crops" 
-                    `fd[ 'data/t'        ][ i ]`
-                    to the *used* (vs. allocated) size;
+                    is
+                    the used (vs. allocated) size of each `fd[ 'data/t' ][ i ]`;
                     for fixed-size registers the two are equivalent, but for variable-sized 
                     registers use of the region reference avoids any out-of-bounds content.
 
@@ -204,12 +202,10 @@
        plus, for *each* of the above, say `t`,
 
        - `data/usedof_t`:
-         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - type: an array of shape `( n, )`, each element of which is of type '<u8'.
          - purpose: `fd[ 'data/usedof_t' ][ i ]` 
-                    is a
-                    region reference which "crops" 
-                    `fd[ 'data/t'        ][ i ]`
-                    to the *used* (vs. allocated) size;
+                    is
+                    the used (vs. allocated) size of each `fd[ 'data/t' ][ i ]`;
                     for fixed-size registers the two are equivalent, but for variable-sized 
                     registers use of the region reference avoids any out-of-bounds content.
 
@@ -232,12 +228,10 @@
        plus, for *each* of the above, say `t`,
 
        - `data/usedof_t`:
-         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - type: an array of shape `( n, )`, each element of which is of type '<u8'.
          - purpose: `fd[ 'data/usedof_t' ][ i ]` 
-                    is a
-                    region reference which "crops" 
-                    `fd[ 'data/t'        ][ i ]`
-                    to the *used* (vs. allocated) size;
+                    is
+                    the used (vs. allocated) size of each `fd[ 'data/t' ][ i ]`;
                     for fixed-size registers the two are equivalent, but for variable-sized 
                     registers use of the region reference avoids any out-of-bounds content.
 
@@ -260,12 +254,10 @@
        plus, for *each* of the above, say `t`,
 
        - `data/usedof_t`:
-         - type: an array of shape `( n, )`, each element of which is a [region reference](https://docs.h5py.org/en/stable/refs.html).
+         - type: an array of shape `( n, )`, each element of which is of type '<u8'.
          - purpose: `fd[ 'data/usedof_t' ][ i ]` 
-                    is a
-                    region reference which "crops" 
-                    `fd[ 'data/t'        ][ i ]`
-                    to the *used* (vs. allocated) size;
+                    is
+                    the used (vs. allocated) size of each `fd[ 'data/t' ][ i ]`;
                     for fixed-size registers the two are equivalent, but for variable-sized 
                     registers use of the region reference avoids any out-of-bounds content.
 
