@@ -107,7 +107,7 @@
       upto a  16-byte `c`   register (for the ciphertext data).
 
     - In
-      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
+      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c`,
       complete the
       `kernel`
       function (and optionally `kernel_prologue` and `kernel_epilogue`)
@@ -157,7 +157,7 @@
       upto a  16-byte `c`   register (for the ciphertext data).
 
     - In
-      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
+      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c`,
       complete the
       `kernel`
       function (and optionally `kernel_prologue` and `kernel_epilogue`)
@@ -269,7 +269,7 @@
       upto a  32-byte `r0`  register (for the output data).
 
     - In
-      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
+      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c`,
       complete the
       `kernel`
       function (and optionally `kernel_prologue` and `kernel_epilogue`)
@@ -318,7 +318,7 @@
       upto a  20-byte `d`   register (for the digest  data).
 
     - In
-      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
+      `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c`,
       complete the
       `kernel`
       function (and optionally `kernel_prologue` and `kernel_epilogue`)
