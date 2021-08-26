@@ -1,5 +1,7 @@
 <!--- -------------------------------------------------------------------- --->
 
+## Overview
+
 - The model of communication between a user and the target implementation
   is illustrated by the following:
 
@@ -137,51 +139,55 @@
     - `req` syntax: `!kernel_nop`
     - `ack` syntax: `-` on failure, or `+`                on success
 
-- Putting all of the above together, consider use of
-  [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
-  an example target implementation which supports
-  [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
-  using the `block` kernel in encryption mode:
+<!--- -------------------------------------------------------------------- --->
 
-  1. Query the kernel:
+## Example
 
-     ```
-     ?kernel
-     +0.1.0:block:aes/enc
-     >kernel
-     +esr,k,m
-     <kernel
-     +fec,fcc,c
+Putting all of the above together, consider use of
+[`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
+an example target implementation which supports
+[AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+using the `block` kernel in encryption mode:
 
-     ?data k
-     +>$
-     |data k
-     +01:10
-     ?data m
-     +>
-     |data m
-     +01:10
-     ?data c
-     +<
-     |data c
-     +01:10
-     ```
+1. Query the kernel:
 
-  2. Use   the kernel:
+   ```
+   ?kernel
+   +0.1.0:block:aes/enc
+   >kernel
+   +esr,k,m
+   <kernel
+   +fec,fcc,c
 
-     ```
-     >data k 10:000102030405060708090A0B0C0D0E0F
-     +
-     >data m 10:000102030405060708090A0B0C0D0E0F
-     +
-     !kernel_prologue
-     +
-     !kernel
-     +
-     !kernel_epilogue
-     +
-     <data c
-     +10:0A940BB5416EF045F1C39458C653EA5A
-     ```
+   ?data k
+   +>$
+   |data k
+   +01:10
+   ?data m
+   +>
+   |data m
+   +01:10
+   ?data c
+   +<
+   |data c
+   +01:10
+   ```
+
+2. Use   the kernel:
+
+   ```
+   >data k 10:000102030405060708090A0B0C0D0E0F
+   +
+   >data m 10:000102030405060708090A0B0C0D0E0F
+   +
+   !kernel_prologue
+   +
+   !kernel
+   +
+   !kernel_epilogue
+   +
+   <data c
+   +10:0A940BB5416EF045F1C39458C653EA5A
+   ```
 
 <!--- -------------------------------------------------------------------- --->

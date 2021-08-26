@@ -1,5 +1,7 @@
 <!--- -------------------------------------------------------------------- --->
 
+## Overview
+
 - Although alternatives 
   (e.g., TRS as used by [Riscure](https://riscure.com))
   are supported in selected cases, by default 
@@ -316,119 +318,123 @@
          - type: `<u8`.
          - purpose: the allocated size of each `fd[ 'data/d' ][ i ]`.
 
-- For example, image you download the data set
-  `${DATASET}.hdf5.gz`
-  where
-  `${DATASET}`
-  denotes, e.g., the associated job identifier.  Having decompressed it 
-  by executing
+<!--- -------------------------------------------------------------------- --->
 
-  ```sh
-  gunzip ${DATASET}.hdf5.gz
-  ```
+## Example
 
-  you can then execute an interactive
-  [Python](https://www.python.org)
-  shell
+For example, image you download the data set
+`${DATASET}.hdf5.gz`
+where
+`${DATASET}`
+denotes, e.g., the associated job identifier.  Having decompressed it 
+by executing
 
-  ```sh
-  python3  
-  ```
+```sh
+gunzip ${DATASET}.hdf5.gz
+```
 
-  and proceed as follows:
+you can then execute an interactive
+[Python](https://www.python.org)
+shell
 
-  1. Import packages:
+```sh
+python3  
+```
 
-     ```python
-     import binascii, h5py
-     ```
+and proceed as follows:
 
-  2. Open       data set:
+1. Import packages:
 
-     ```python
-     fd = h5py.File( '${DATASET}.hdf5', 'r' )
-     ```
+   ```python
+   import binascii, h5py
+   ```
 
-  3. Inspect the driver and kernel identifiers:
+2. Open       data set:
 
-     ```python
-     fd.attrs[ 'board/driver_id' ]
-     fd.attrs[ 'board/kernel_id' ]
-     ```
+   ```python
+   fd = h5py.File( '${DATASET}.hdf5', 'r' )
+   ```
 
-  4. Inspect the size
+3. Inspect the driver and kernel identifiers:
 
-     ```python
-     fd.attrs[ 'kernel/sizeof_k' ]
-     fd.attrs[ 'kernel/sizeof_m' ]
-     fd.attrs[ 'kernel/sizeof_c' ]
-     ```
+   ```python
+   fd.attrs[ 'board/driver_id' ]
+   fd.attrs[ 'board/kernel_id' ]
+   ```
 
-     and (hexadecimal) value of the 
+4. Inspect the size
 
-     ```python
-     binascii.b2a_hex( fd[ 'data/k' ][ 0 ] )
-     binascii.b2a_hex( fd[ 'data/m' ][ 0 ] )
-     binascii.b2a_hex( fd[ 'data/c' ][ 0 ] )
-     ```
+   ```python
+   fd.attrs[ 'kernel/sizeof_k' ]
+   fd.attrs[ 'kernel/sizeof_m' ]
+   fd.attrs[ 'kernel/sizeof_c' ]
+   ```
 
-     0-th cipher key, plaintext, and ciphertext.
+   and (hexadecimal) value of the 
 
-  5. Extract all
+   ```python
+   binascii.b2a_hex( fd[ 'data/k' ][ 0 ] )
+   binascii.b2a_hex( fd[ 'data/m' ][ 0 ] )
+   binascii.b2a_hex( fd[ 'data/c' ][ 0 ] )
+   ```
 
-     ```python
-     fd[ 'trace/trigger' ][ 0 ]
-     fd[ 'trace/signal'  ][ 0 ]
-     ```
+   0-th cipher key, plaintext, and ciphertext.
 
-     of the 0-th trigger and signal waveforms.
+5. Extract all
 
-  6. Extract part
+   ```python
+   fd[ 'trace/trigger' ][ 0 ]
+   fd[ 'trace/signal'  ][ 0 ]
+   ```
 
-     ```python
-     fd[ 'trace/trigger' ][ fd[ 'crop/trigger' ][ 0 ] ][ 0 ]
-     fd[ 'trace/signal'  ][ fd[ 'crop/signal'  ][ 0 ] ][ 0 ]
-     ```
+   of the 0-th trigger and signal waveforms.
 
-     of the 0-th trigger and signal waveforms, 
-     using the pre-computed crop of the former to match the latter, i.e.,
+6. Extract part
 
-     ```
-                                                                         t_pos                                      t_neg
-                                                                          |                                          |
-                                                                          v                                          v
-                                                                          :                                          :
-                                                                |         +------------------------------------------+
-                                                                |         |                                          |
-     fd[ 'trace/trigger' ][ 0 ]                              => |         |                                          |
-                                                                |---------+                                          +---------
-                                                                |         :                                          :
-                                                                +-------------------------------------------------------------->
-                                                                          :                                          :
-                                                                |         :   /\        /\            /\            /\
-                                                                |  /\     :  /  \      /  \      /\  /  \          / :\    /\
-     fd[ 'trace/signal'  ][ 0 ]                              => | /  \  /\: /    \/\  /    \  /\/  \/    \    /\  /  : \  /  \
-                                                                |/    \/  \/        \/      \/            \  /  \/   :  \/    \
-                                                                |         :                                \/        :
-                                                                +-------------------------------------------------------------->
-                                                                          :                                          :
-                                                                          :                                          :
-                                                                          |------------------------------------------:    
-                                                                          |                                          :
-     fd[ 'trace/trigger' ][ fd[ 'crop/trigger' ][ 0 ] ][ 0 ] =>           |                                          :
-                                                                          |                                          :
-                                                                          |                                          :
-                                                                          +------------------------------------------->
-                                                                          :                                          :
-                                                                          |   /\        /\            /\            /:
-                                                                          |  /  \      /  \      /\  /  \          / :
-     fd[ 'trace/signal'  ][ fd[ 'crop/signal'  ][ 0 ] ][ 0 ] =>           | /    \/\  /    \  /\/  \/    \    /\  /  :
-                                                                          |/        \/      \/            \  /  \/   :
-                                                                          |                                \/        :
-                                                                          +------------------------------------------->
-                                                                          ^                                          ^
-                                                                          |                                          |
-                                                                          0                                     t_neg-t_pos-1
-     ``` 
+   ```python
+   fd[ 'trace/trigger' ][ fd[ 'crop/trigger' ][ 0 ] ][ 0 ]
+   fd[ 'trace/signal'  ][ fd[ 'crop/signal'  ][ 0 ] ][ 0 ]
+   ```
+
+   of the 0-th trigger and signal waveforms, 
+   using the pre-computed crop of the former to match the latter, i.e.,
+
+   ```
+                                                                       t_pos                                      t_neg
+                                                                        |                                          |
+                                                                        v                                          v
+                                                                        :                                          :
+                                                              |         +------------------------------------------+
+                                                              |         |                                          |
+   fd[ 'trace/trigger' ][ 0 ]                              => |         |                                          |
+                                                              |---------+                                          +---------
+                                                              |         :                                          :
+                                                              +-------------------------------------------------------------->
+                                                                        :                                          :
+                                                              |         :   /\        /\            /\            /\
+                                                              |  /\     :  /  \      /  \      /\  /  \          / :\    /\
+   fd[ 'trace/signal'  ][ 0 ]                              => | /  \  /\: /    \/\  /    \  /\/  \/    \    /\  /  : \  /  \
+                                                              |/    \/  \/        \/      \/            \  /  \/   :  \/    \
+                                                              |         :                                \/        :
+                                                              +-------------------------------------------------------------->
+                                                                        :                                          :
+                                                                        :                                          :
+                                                                        |------------------------------------------:    
+                                                                        |                                          :
+   fd[ 'trace/trigger' ][ fd[ 'crop/trigger' ][ 0 ] ][ 0 ] =>           |                                          :
+                                                                        |                                          :
+                                                                        |                                          :
+                                                                        +------------------------------------------->
+                                                                        :                                          :
+                                                                        |   /\        /\            /\            /:
+                                                                        |  /  \      /  \      /\  /  \          / :
+   fd[ 'trace/signal'  ][ fd[ 'crop/signal'  ][ 0 ] ][ 0 ] =>           | /    \/\  /    \  /\/  \/    \    /\  /  :
+                                                                        |/        \/      \/            \  /  \/   :
+                                                                        |                                \/        :
+                                                                        +------------------------------------------->
+                                                                        ^                                          ^
+                                                                        |                                          |
+                                                                        0                                     t_neg-t_pos-1
+   ``` 
 
 <!--- -------------------------------------------------------------------- --->

@@ -1,3 +1,7 @@
+<!--- -------------------------------------------------------------------- --->
+
+## Overview
+
 - The top-level `Makefile` can be used to drive common tasks, e.g.,
 
   | Command                   | Description
@@ -82,3 +86,5 @@
   environment variable controls where the software dependencies; it
   is set automatically by the build system, so, assuming you proceed
   as above, you can ignore it.
+
+<!--- -------------------------------------------------------------------- --->
