@@ -56,12 +56,12 @@
 
   are part of the provided harness and should remain unchanged.  
   In practice, 
-  doing so is somewhat kernel-specific: more detail is captured within
-  the sub-sections below.
+  doing so is somewhat kernel-specific: more detail is captured 
+  within the sub-sections below.
 
 <!--- -------------------------------------------------------------------- --->
 
-## Kernel-specific details: `aead`
+### Kernel-specific detail: `aead`
 
 - In
   `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
@@ -119,7 +119,7 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-## Kernel-specific details: `block`
+### Kernel-specific detail: `block`
 
 - In
   `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
@@ -171,7 +171,7 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-## Kernel-specific details: `function`
+### Kernel-specific detail: `function`
 
 - In
   `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
@@ -286,7 +286,7 @@
 
 <!--- -------------------------------------------------------------------- --->
 
-## Kernel-specific details: `hash`
+### Kernel-specific detail: `hash`
 
 - In
   `${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h`,
