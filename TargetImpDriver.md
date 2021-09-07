@@ -153,7 +153,7 @@ using the `block` kernel in encryption mode:
 
    ```
    ?kernel
-   +0.1.0:block:aes/enc
+   +0.1.0:block:aes:enc
    >kernel
    +esr,k,m
    <kernel

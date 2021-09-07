@@ -98,17 +98,21 @@
 
 ### Kernel-agnostic [attributes](https://docs.h5py.org/en/stable/high/attr.html)
 
-- `board/driver_id`:
+- `board/kernel_version`:
   - type: `str`.
-  - purpose: an identifier     for the driver used during acquisition
+  - purpose: a  version number for the kernel used during acquisition
              (as reported by [`?kernel`](TargetImpDriver)).
 
-- `board/driver_version`:
+- `board/kernel_id`:
   - type: `str`.
-  - purpose: a  version number for the driver used during acquisition
+  - purpose: an identifier     for the kernel used during acquisition
              (as reported by [`?kernel`](TargetImpDriver)).
 
-- `board/kernel_id`: 
+- `board/kernel_id_nameof`: 
+  - type: `str`.
+  - purpose: an identifier     for the kernel used during acquisition
+             (as reported by [`?kernel`](TargetImpDriver)).
+- `board/kernel_id_modeof`: 
   - type: `str`.
   - purpose: an identifier     for the kernel used during acquisition
              (as reported by [`?kernel`](TargetImpDriver)).
