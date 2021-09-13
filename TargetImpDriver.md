@@ -136,7 +136,7 @@
     - `ack` syntax: `-` on failure, or `+`                on success
   
   - Execute a NOP               (by default once, but multiple times where specified by optional argument).
-    - `req` syntax: `!kernel_nop      [${INT}]`
+    - `req` syntax: `!nop             [${INT}]`
     - `ack` syntax: `-` on failure, or `+`                on success
 
 <!--- -------------------------------------------------------------------- --->
