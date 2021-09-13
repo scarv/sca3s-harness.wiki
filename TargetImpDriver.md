@@ -115,7 +115,7 @@
     - `req` syntax: `?kernel`
     - `ack` syntax: `-` on failure, or `+${STRING}`       on success
 
-  - Query writable data     for (i.e.,  input into) the kernel 
+  - Query writable data     for (i.e.,  input into) the kernel.
     - `req` syntax: `>kernel`
     - `ack` syntax: `-` on failure, or `+${REGISTER},...` on success
 
@@ -123,20 +123,20 @@
     - `req` syntax: `<kernel`
     - `ack` syntax: `-` on failure, or `+${REGISTER},...` on success
 
-  - Execute the kernel prologue.
-    - `req` syntax: `!kernel_prologue`
+  - Execute the kernel prologue (by default once, but multiple times where specified by optional argument).
+    - `req` syntax: `!kernel_prologue [${INT}]`
     - `ack` syntax: `-` on failure, or `+`                on success
   
-  - Execute the kernel.
-    - `req` syntax: `!kernel`
+  - Execute the kernel          (by default once, but multiple times where specified by optional argument).
+    - `req` syntax: `!kernel          [${INT}]`
     - `ack` syntax: `-` on failure, or `+`                on success
   
-  - Execute the kernel epilogue.
-    - `req` syntax: `!kernel_epilogue`
+  - Execute the kernel epilogue (by default once, but multiple times where specified by optional argument).
+    - `req` syntax: `!kernel_epilogue [${INT}]`
     - `ack` syntax: `-` on failure, or `+`                on success
   
-  - Execute a NOP.
-    - `req` syntax: `!kernel_nop`
+  - Execute a NOP               (by default once, but multiple times where specified by optional argument).
+    - `req` syntax: `!kernel_nop      [${INT}]`
     - `ack` syntax: `-` on failure, or `+`                on success
 
 <!--- -------------------------------------------------------------------- --->
