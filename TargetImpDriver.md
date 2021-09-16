@@ -172,11 +172,7 @@ using the `block` kernel in encryption mode:
    +
    >data m 10:000102030405060708090A0B0C0D0E0F
    +
-   !kernel_prologue
-   +
    !kernel
-   +
-   !kernel_epilogue
    +
    <data c
    +10:0A940BB5416EF045F1C39458C653EA5A
