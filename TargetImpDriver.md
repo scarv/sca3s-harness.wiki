@@ -135,11 +135,14 @@
 
 ## Example
 
-Putting all of the above together, consider use of
-[`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
-an example target implementation which supports
-[AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
-using the `block` kernel in encryption mode:
+  The
+  `example/block/aes`
+  branch of
+  [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
+  captures 
+  an example target implementation which supports
+  [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+  using the `block` kernel in `enc` (i.e., encryption) mode:
 
 1. Query the kernel:
 

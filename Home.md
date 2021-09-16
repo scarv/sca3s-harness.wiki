@@ -100,7 +100,10 @@ for making use of it:
   based on
   [HDF5](https://en.wikipedia.org/wiki/Hierarchical_Data_Format).
 
-- [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
+- The
+  `example/block/aes`
+  branch of
+  [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
   captures 
   an example target implementation which supports
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
