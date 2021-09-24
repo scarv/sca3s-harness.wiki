@@ -518,11 +518,12 @@ and proceed as follows:
    fd = h5py.File( '${DATASET}.hdf5', 'r' )
    ```
 
-3. Inspect the driver and kernel identifiers:
+3. Inspect the kernel identifier(s):
 
    ```python
-   fd.attrs[ 'board/driver_id' ]
-   fd.attrs[ 'board/kernel_id' ]
+   fd.attrs[ 'board/kernel_id'        ]
+   fd.attrs[ 'board/kernel_id_nameof' ]
+   fd.attrs[ 'board/kernel_id_modeof' ]
    ```
 
 4. Inspect the size
