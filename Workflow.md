@@ -306,18 +306,9 @@
   ${REPO_HOME}/sca3s.json
   ```
 
-  is used to capture configuration, e.g., environment variables, which
-  would otherwise be set manually.  For example, the default content
-
-  ```json
-  { "BOARD" : "giles", "KERNEL" : "block", "CONF" : "" }
-  ```
-
-  means that automated use will match a case where the 
-  `BOARD`
-  and
-  `KERNEL`
-  environment variables are manually set as above.
+  is used to capture 
+  [configuration](ConfigFormat), 
+  e.g., environment variables, which would otherwise be set manually.  
   Note that a contest-based branch, may cause such configuration to be
   overridden; the contest itself may relate to a specific board and/or 
   kernel, for example, and therefore override those fields.

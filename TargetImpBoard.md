@@ -29,15 +29,23 @@
      which specifies a build script                        for the
      [Docker](https://www.docker.com)
      build context,
-  2. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_docker`,
+  2. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_target`
      which specifies configuration, to the build system, about the
-     [Docker](https://www.docker.com)
-     build context,
-  3. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_target`
+     target implementation:
+     assumed targets include
+
+     - `report`
+     - `io`
+     - `simulate`
+
+  3. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_deps`
      which specifies configuration, to the build system, about the
-     target implementation,
-  4. `${REPO_HOME}/src/sca3s/harness/board/${BOARD}/conf.mk_deps`
-     which specifies configuration, to the build system, about the
-     target implementation dependencies.
+     target implementation dependencies:
+     assumed targets include
+
+     - `deps-fetch`
+     - `deps-patch`
+     - `deps-build`
+     - `deps-clean`
 
 <!--- -------------------------------------------------------------------- --->
