@@ -1,6 +1,6 @@
 ---
 
-# Step 1: enroll
+## Step 1: enroll
 
 - Navigate to the 
   [SCA3S web-based interface](https://sca3s.scarv.org);
@@ -24,7 +24,7 @@
 
 ---
 
-# Step 2: create user repository
+## Step 2: create user repository
 
 - *Either* use
 
@@ -48,7 +48,7 @@
   
 ---
 
-# Step 3: clone  user repository
+## Step 3: clone  user repository
 
 - *Either* use
 
@@ -86,7 +86,7 @@
 
 ---
 
-# Step 4: develop target implementation
+## Step 4: develop target implementation
 
 - Decide on the 
   [kernel type](TargetImpKernel)
@@ -111,7 +111,7 @@
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h_harness
   ```
 
-  is part of the provided harness and should remain unchanged.
+  is  part of the provided harness and should remain unchanged.
 
 - Edit
 
@@ -126,11 +126,11 @@
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c_harness
   ```
 
-  is part of the provided harness and should remain unchanged.
+  is  part of the provided harness and should remain unchanged.
 
 ---
 
-# Step 5: build   target implementation
+## Step 5: build   target implementation
 
 - Decide on the 
   [board type](TargetImpBoard)
@@ -183,7 +183,7 @@
 
 ---
 
-# Step 6: commit  target implementation
+## Step 6: commit  target implementation
 
 - Execute
 
@@ -206,9 +206,9 @@
 
 ---
 
-# Step 7: use     target implementation
+## Step 7: use     target implementation
 
-## Option #1: local use
+### Option #1: local use
 
 - If you don't have a physical board:
 
@@ -251,7 +251,7 @@
   - Using the appropriate programming infrastructure, you can program
     your board with one of them.
 
-## Option #2: remote,    manual use via the    web-based interface
+### Option #2: remote,    manual use via the    web-based interface
 
 - Navigate to the 
   [SCA3S web-based interface](https://sca3s.scarv.org).
@@ -269,7 +269,7 @@
   `Repository Information`
   section.
 
-## Option #3: remote, automatic use via the commit-based interface
+### Option #3: remote, automatic use via the commit-based interface
 
 - Automatic use is triggered by a commit into a specific branch in the 
   user repository.  There are two use-cases to consider, which involve 
@@ -306,18 +306,9 @@
   ${REPO_HOME}/sca3s.json
   ```
 
-  is used to capture configuration, e.g., environment variables, which
-  would otherwise be set manually.  For example, the default content
-
-  ```json
-  { "BOARD" : "giles", "KERNEL" : "block", "CONF" : "" }
-  ```
-
-  means that automated use will match a case where the 
-  `BOARD`
-  and
-  `KERNEL`
-  environment variables are manually set as above.
+  is used to capture 
+  [configuration](ConfigFormat), 
+  e.g., environment variables, which would otherwise be set manually.  
   Note that a contest-based branch, may cause such configuration to be
   overridden; the contest itself may relate to a specific board and/or 
   kernel, for example, and therefore override those fields.

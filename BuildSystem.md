@@ -1,3 +1,7 @@
+<!--- -------------------------------------------------------------------- --->
+
+## Overview
+
 - The top-level `Makefile` can be used to drive common tasks, e.g.,
 
   | Command                   | Description
@@ -17,10 +21,10 @@
   build context
   within which the build process is executed:
 
-  | Context              | Description                                                                                               |
-  | :------------------- | :-------------------------------------------------------------------------------------------------------- |
-  | `native`             | The default, native build context                                                                         |
-  | `docker`             | A containerised build context, offered by an architecture-specific [Docker](https://www.docker.com) image |
+  | Context  | Description                                                                                               |
+  | :------- | :-------------------------------------------------------------------------------------------------------- |
+  | `native` | The default, native build context                                                                         |
+  | `docker` | A containerised build context, offered by an architecture-specific [Docker](https://www.docker.com) image |
 
   Up to a point, it is reasonable to view this mechanism as somewhat
   over-engineered.  In a sense it is, but, equally, there *are* some
@@ -82,3 +86,5 @@
   environment variable controls where the software dependencies; it
   is set automatically by the build system, so, assuming you proceed
   as above, you can ignore it.
+
+<!--- -------------------------------------------------------------------- --->

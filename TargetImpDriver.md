@@ -1,5 +1,7 @@
 ---
 
+## Overview
+
 - The model of communication between a user and the target implementation
   is illustrated by the following:
 
@@ -18,8 +20,6 @@
   - the user   transmits a  req(uest)         string to the target,
   - the target performs some computation,  
   - the target transmits an ack(nowledgement) string to the   user.
-
-
 
 - Although less efficient, the protocol used is intentionally text-based 
   (vs. binary-based) and hence human-readable *and* human-writable: in
@@ -51,97 +51,134 @@
 
 - The kernel state is reflected by a set of named registers:
 
-  - There are a set of kernel-specific registers: 
-    for example, the `block` (i.e., block cipher) kernel supports registers
-    `r` (randomness),
-    `k` (cipher key),
-    `m`  (plaintext),
-    and
-    `c` (ciphertext).
-
   - There are a set of kernel-agnostic registers:
-    for example, all kernels support a
-    [Time Stamp Counter (TSC)](https://en.wikipedia.org/wiki/Time_Stamp_Counter)
-    register `tsc`. 
+    for example, all kernels support 
+
+    - `fec`,
+      a register that contains the function exit code,
+    - `fcc`,
+      a register that contains the function cycle count,
+    - `esr`
+      a register that contains the externally supplied randomness.
+
+  - There are a set of kernel-specific registers: 
+    for example, the `block` (i.e., block cipher) kernel supports
+
+    - `k`,
+      a register that contains the cipher key,
+    - `m`,
+      a register that contains the  plaintext data,
+    - `c`,
+      a register that contains the ciphertext data.
+
+  - The identifier string for a register is a sequence of characters from
+
+    - `>`
+      to denote an  input            register (i.e., which is written into),
+    - `<`
+      to denote an output            register (i.e., which is read    from),
+    - `#`
+      to denote a  variable-size     register,
+    - `$`
+      to denote a  security-critical register (e.g., key material),
+
+    noting that
+
+    - the order of characters is irrelevant: `<#` is equivalent to `#<`,
+      for example,
+    - a given register can have *both* input *and* output roles, i.e., can
+      include `>`, `<`, *or* `><`.
 
 - The driver supports the following command set:
 
-  - Query the size (measured in bytes) of a register.
+  - Query identifier string                   or "`typeof`" for a register.
     - `req` syntax: `?data ${REGISTER}`
-    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+    - `ack` syntax: `-` on failure, or `+${STRING}`       on success
 
-  - Read  content from a register.
-    - `req` syntax: `<data ${REGISTER}`
-    - `ack` syntax: `-` on failure, or `+${VALUE}` on success
+  - Query allocated size (measured in bytes), or "`sizeof`" for a register.
+    - `req` syntax: `|data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}`        on success
+
+  - Query used      size (measured in bytes), or "`usedof`" for a register.
+    - `req` syntax: `#data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}`        on success
 
   - Write content into a register.
     - `req` syntax: `>data ${REGISTER} ${VALUE}`
-    - `ack` syntax: `-` on failure, or `+` on success
+    - `ack` syntax: `-` on failure, or `+`                on success
 
-  - Query the kernel identifier.
-    - `req` syntax: `?kernel_id`
-    - `ack` syntax: `-` on failure, or `+${ID}`    on success
+  - Read  content from a register.
+    - `req` syntax: `<data ${REGISTER}`
+    - `ack` syntax: `-` on failure, or `+${VALUE}`        on success
 
-  - Query the kernel       data:
-    - `req` syntax: `?kernel_data [<|>]`
-    - `ack` syntax: `-` on failure, or `+${REGISTER},${REGISTER},${REGISTER},...` on success
+  - Query identifier string for                     the kernel.
+    - `req` syntax: `?kernel`
+    - `ack` syntax: `-` on failure, or `+${STRING}`       on success
 
-  - Execute the kernel prologue.
-    - `req` syntax: `!kernel_prologue`
-    - `ack` syntax: `-` on failure, or `+` on success
+  - Query writable data     for (i.e.,  input into) the kernel.
+    - `req` syntax: `>kernel`
+    - `ack` syntax: `-` on failure, or `+${REGISTER},...` on success
+
+  - Query readable data     for (i.e., output from) the kernel.
+    - `req` syntax: `<kernel`
+    - `ack` syntax: `-` on failure, or `+${REGISTER},...` on success
   
-  - Execute the kernel.
-    - `req` syntax: `!kernel`
-    - `ack` syntax: `-` on failure, or `+` on success
+  - Execute the kernel          (by default once, but multiple times where specified by optional argument).
+    - `req` syntax: `!kernel [${INT}]`
+    - `ack` syntax: `-` on failure, or `+`                on success
   
-  - Execute the kernel epilogue.
-    - `req` syntax: `!kernel_epilogue`
-    - `ack` syntax: `-` on failure, or `+` on success
-  
-  - Execute a NOP.
-    - `req` syntax: `!nop`
-    - `ack` syntax: `-` on failure, or `+` on success
+  - Execute a NOP               (by default once, but multiple times where specified by optional argument).
+    - `req` syntax: `!nop    [${INT}]`
+    - `ack` syntax: `-` on failure, or `+`                on success
 
-- Putting all of the above together, consider use of
+<!--- -------------------------------------------------------------------- --->
+
+## Example
+
+  The
+  `example/block/aes`
+  branch of
   [`scarv/sca3s-example`](https://github.com/scarv/sca3s-example)
+  captures 
   an example target implementation which supports
   [AES-128](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
   using the `block` kernel in `enc` (i.e., encryption) mode:
 
-  1. Query the kernel:
+1. Query the kernel:
 
-     ```
-     ?kernel_id
-     +0.1.0:block:aes/enc
-     ?kernel_data <
-     +r,k,m
-     ?kernel_data >
-     +c
-     ?data r
-     +04:00000000
-     ?data k
-     +04:10000000
-     ?data m
-     +04:10000000
-     ?data c
-     +04:10000000
-     ```
+   ```
+   ?kernel
+   +0.1.0:block:aes:enc
+   >kernel
+   +esr,k,m
+   <kernel
+   +fec,fcc,c
 
-  2. Use   the kernel:
+   ?data k
+   +>$
+   |data k
+   +01:10
+   ?data m
+   +>
+   |data m
+   +01:10
+   ?data c
+   +<
+   |data c
+   +01:10
+   ```
 
-     ```
-     >data k 10:000102030405060708090A0B0C0D0E0F
-     +
-     >data m 10:000102030405060708090A0B0C0D0E0F
-     +
-     !kernel_prologue
-     +
-     !kernel
-     +
-     !kernel_epilogue
-     +
-     <data c
-     +10:0A940BB5416EF045F1C39458C653EA5A
-     ```
+2. Use   the kernel:
+
+   ```
+   >data k 10:000102030405060708090A0B0C0D0E0F
+   +
+   >data m 10:000102030405060708090A0B0C0D0E0F
+   +
+   !kernel
+   +
+   <data c
+   +10:0A940BB5416EF045F1C39458C653EA5A
+   ```
 
 ---
