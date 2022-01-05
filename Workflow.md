@@ -57,11 +57,9 @@
     e.g.,
 
     ```sh
-    gh repo clone sca3s-harness ./sca3s-harness
+    gh repo clone sca3s-harness ./sca3s-harness -- -b sca3s
     ```
-  
-    noting that in the example above, it is possible to clone the 
-    repository at the same time as creating the fork,
+
     *or*
   
   - [git](https://git-scm.com)
@@ -69,8 +67,10 @@
     e.g.,
   
     ```sh
-    git clone ssh://git@github.com/${USER}/sca3s-harness.git ./sca3s-harness
+    git clone -b sca3s https://github.com/${USER}/sca3s-harness.git ./sca3s-harness
     ```
+
+    where in *both* cases, the specific tag `sca3s` is checked-out.
 
 - Execute
 
@@ -154,28 +154,28 @@
 - *Either*
 
   1. for a 
-     [Docker](https://www.docker.com)-based 
-     build context,
-     execute
-
-     ```sh
-     make      clean-harness
-     make      build-harness
-     ```
-
-     *or*
-
-  2. for a 
      native
      build context,
      execute
 
      ```sh
-     make      clean-harness
-     make deps-fetch-harness
-     make deps-patch-harness
-     make deps-build-harness
-     make      build-harness
+     make CONTEXT="native"      clean-harness
+     make CONTEXT="native" deps-fetch-harness
+     make CONTEXT="native" deps-patch-harness
+     make CONTEXT="native" deps-build-harness
+     make CONTEXT="native"      build-harness
+     ```
+
+     *or*
+
+  2. for a 
+     [Docker](https://www.docker.com)-based 
+     build context,
+     execute
+
+     ```sh
+     make CONTEXT="docker"      clean-harness
+     make CONTEXT="docker"      build-harness
      ```
 
   which, *if* the build succeeds, should produce associated artifacts in

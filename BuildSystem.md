@@ -54,11 +54,11 @@
   Building a target implementation is therefore achived by executing
 
   ```sh
-  make      clean-harness
-  make deps-fetch-harness
-  make deps-patch-harness
-  make deps-build-harness
-  make      build-harness
+  make CONTEXT="native"      clean-harness
+  make CONTEXT="native" deps-fetch-harness
+  make CONTEXT="native" deps-patch-harness
+  make CONTEXT="native" deps-build-harness
+  make CONTEXT="native"      build-harness
   ```
 
   assuming your `PATH` environment variable captures the tool-chain:
@@ -75,8 +75,8 @@
   Building a target implementation is therefore achieved by executing
 
   ```sh
-  make      clean-harness
-  make      build-harness
+  make CONTEXT="docker"      clean-harness
+  make CONTEXT="docker"      build-harness
   ```
 
   alone.
