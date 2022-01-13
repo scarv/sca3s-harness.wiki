@@ -42,12 +42,23 @@
   each kernel is structured so realising the target implementation is 
   a matter of editing
 
-  ```sh
-  ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h
-  ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c
-  ```
+  1. the implementation itself in 
 
-  noting that
+     ```sh
+     ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h
+     ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c
+     ```
+
+  2. the [manifest](https://en.wikipedia.org/wiki/Manifest_file) in 
+
+     ```sh
+     ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.manifest
+     ```
+
+     to specify any additional files that supplement and thus support
+     the implementation.
+
+  Note, for example, that
 
   ```sh
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h_harness

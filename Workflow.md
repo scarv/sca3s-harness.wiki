@@ -111,7 +111,7 @@
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.h_harness
   ```
 
-  is  part of the provided harness and should remain unchanged.
+  is part of the provided harness and should remain unchanged.
 
 - Edit
 
@@ -126,7 +126,16 @@
   ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.c_harness
   ```
 
-  is  part of the provided harness and should remain unchanged.
+  is part of the provided harness and should remain unchanged.
+
+- Edit
+
+  ```sh
+  ${REPO_HOME}/src/sca3s/harness/kernel/${KERNEL}/kernel_imp.manifest
+  ```
+
+  to specify any additional files that supplement and thus support
+  the implementation.
 
 <!--- -------------------------------------------------------------------- --->
 
