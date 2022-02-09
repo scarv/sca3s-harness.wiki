@@ -235,7 +235,7 @@
     it via
 
     ```sh
-    ./${REPO_HOME}/build/native/target.elf
+    ${REPO_HOME}/build/native/target.elf
     ```
 
     noting that interaction with it is explained by the
